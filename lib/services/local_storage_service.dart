@@ -1,0 +1,56 @@
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../models/cart_item_model.dart';
+
+class LocalStorageService {
+  static const String _cartKey = 'scanserve_cart_items';
+  static const String _tableKey = 'scanserve_active_table';
+  static const String _activeOrderIdKey = 'scanserve_active_order_id';
+
+  final SharedPreferences _prefs;
+
+  LocalStorageService(this._prefs);
+
+  Future<void> saveCart(List<CartItemModel> items) async {
+    final encoded = jsonEncode(items.map((e) => e.toJson()).toList());
+    await _prefs.setString(_cartKey, encoded);
+  }
+
+  List<CartItemModel> loadCart() {
+    final raw = _prefs.getString(_cartKey);
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      final decoded = jsonDecode(raw) as List<dynamic>;
+      return decoded
+          .whereType<Map<String, dynamic>>()
+          .map(CartItemModel.fromJson)
+          .toList();
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> clearCart() async {
+    await _prefs.remove(_cartKey);
+  }
+
+  Future<void> saveActiveTable(int tableNumber) async {
+    await _prefs.setInt(_tableKey, tableNumber);
+  }
+
+  int? loadActiveTable() {
+    return _prefs.getInt(_tableKey);
+  }
+
+  Future<void> saveActiveOrderId(String? orderId) async {
+    if (orderId == null) {
+      await _prefs.remove(_activeOrderIdKey);
+    } else {
+      await _prefs.setString(_activeOrderIdKey, orderId);
+    }
+  }
+
+  String? loadActiveOrderId() {
+    return _prefs.getString(_activeOrderIdKey);
+  }
+}
