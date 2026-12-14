@@ -282,6 +282,23 @@ a {
   scroll-snap-align: start;
 }
 
+.section-wave-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background-image: radial-gradient(circle at 50% 45%, rgba(196, 154, 60, 0.14) 0%, transparent 62%),
+    radial-gradient(rgba(107, 18, 32, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px;
+  transition: opacity 0.7s ease;
+}
+
+.section-wave-top.revealed::before {
+  opacity: 1;
+}
+
 .section-wave {
   position: absolute;
   left: 0;

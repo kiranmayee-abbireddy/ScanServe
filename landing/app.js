@@ -89,6 +89,20 @@ hero?.addEventListener('mousemove', (e) => {
   setTimeout(() => img.remove(), 1050);
 });
 
+// Reveal #why background pattern once section is fully scrolled into view
+const whySection = document.getElementById('why');
+if (whySection && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        whySection.classList.toggle('revealed', entry.isIntersecting);
+      });
+    },
+    { threshold: 0.75 }
+  );
+  observer.observe(whySection);
+}
+
 // Fetch latest release APK from GitHub Releases
 async function loadLatestRelease() {
   const btn = document.getElementById('download-apk-btn');
