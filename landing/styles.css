@@ -248,7 +248,7 @@ a {
 /* Sticky Hero stays still underneath while next section + waves rise over it */
 .hero-pin-wrap {
   position: relative;
-  height: 100svh;
+  height: 200svh;
 }
 
 .hero {
@@ -276,8 +276,8 @@ a {
   position: absolute;
   left: 0;
   right: 0;
-  top: -339px;
-  height: 340px;
+  top: -69px;
+  height: 70px;
   pointer-events: none;
 }
 
