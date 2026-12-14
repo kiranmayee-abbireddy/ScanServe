@@ -36,61 +36,13 @@ class RoleSelectionScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              Container(
-                                width: 44,
-                                height: 44,
-                                decoration: BoxDecoration(
-                                  color: AppColors.burgundy,
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: const Icon(
-                                  Icons.restaurant_menu_rounded,
-                                  color: AppColors.goldLight,
-                                  size: 24,
-                                ),
-                              ),
-                              const SizedBox(width: AppSpacing.sm),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'ScanServe',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headlineMedium
-                                        ?.copyWith(color: AppColors.burgundy),
-                                  ),
-                                  Text(
-                                    'TABLE-SIDE DINING',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelSmall
-                                        ?.copyWith(
-                                          color: AppColors.goldDark,
-                                          letterSpacing: 1.6,
-                                        ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: AppSpacing.xxl),
-                          const ScanServeBadge(
-                            label: 'MULTI-CAFE PLATFORM',
-                            backgroundColor: AppColors.burgundyTint,
-                            textColor: AppColors.burgundy,
-                            icon: Icons.verified_rounded,
-                          ),
-                          const SizedBox(height: AppSpacing.md),
                           Text(
                             'Dine. Scan. Savor.',
                             style: Theme.of(context).textTheme.displayLarge,
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
-                            'Scan your table QR to browse your cafe\'s menu, or sign in as an owner with your Cafe ID.',
+                            'Choose how you\'d like to continue.',
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyLarge
@@ -138,7 +90,7 @@ class RoleSelectionScreen extends ConsumerWidget {
                       index: 3,
                       child: Center(
                         child: Text(
-                          'Powered by ScanServe • Real-time Firebase Sync',
+                          'Powered by ScanServe',
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),
