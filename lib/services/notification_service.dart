@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class NotificationService {
@@ -29,13 +30,19 @@ class NotificationService {
     if (!_initialized) await init();
 
     const androidDetails = AndroidNotificationDetails(
-      'scanserve_orders',
+      'scanserve_orders_v2',
       'Order & Kitchen Alerts',
       channelDescription:
           'Notifications for new orders, unaccepted orders, and prep SLAs',
       importance: Importance.max,
       priority: Priority.high,
       visibility: NotificationVisibility.public,
+      color: Color(0xFF6B1220),
+      colorized: true,
+      ledColor: Color(0xFFC49A3C),
+      ledOnMs: 1000,
+      ledOffMs: 500,
+      audioAttributesUsage: AudioAttributesUsage.notificationRingtone,
       enableVibration: true,
       playSound: true,
     );
