@@ -939,8 +939,12 @@ a {
 
 /* Big Kinetic Typography #try Section */
 .try-section {
-  padding-block: 88px;
+  padding-block: 72px 24px;
   text-align: center;
+}
+
+#try .hero-subtitle {
+  margin-bottom: 0;
 }
 
 .try-center {
