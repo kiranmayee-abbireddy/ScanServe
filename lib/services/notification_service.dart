@@ -37,6 +37,7 @@ class NotificationService {
       importance: Importance.max,
       priority: Priority.high,
       visibility: NotificationVisibility.public,
+      largeIcon: DrawableResourceAndroidBitmap('@drawable/ic_notification'),
       color: Color(0xFF6B1220),
       colorized: true,
       ledColor: Color(0xFFC49A3C),
