@@ -299,6 +299,43 @@ a {
   opacity: 1;
 }
 
+.why-float-photos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.why-photo {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 22px 0 22px 0;
+  border: 2px solid var(--gold-light);
+  box-shadow: 0 16px 32px rgba(43, 26, 18, 0.14);
+  opacity: 0;
+  transform: scale(0.82) translateY(16px);
+  transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.section-wave-top.revealed .why-photo {
+  opacity: 0.9;
+  transform: scale(1) translateY(0) rotate(var(--r, -6deg));
+}
+
+.wp-tl { top: 88px; left: 32px; --r: -8deg; transition-delay: 0.05s; }
+.wp-tr { top: 96px; right: 36px; --r: 7deg; transition-delay: 0.15s; }
+.wp-bl { bottom: 36px; left: 42px; --r: 6deg; transition-delay: 0.22s; }
+.wp-br { bottom: 32px; right: 42px; --r: -7deg; transition-delay: 0.30s; }
+
+@media (max-width: 900px) {
+  .why-float-photos {
+    display: none;
+  }
+}
+
 .section-wave {
   position: absolute;
   left: 0;
