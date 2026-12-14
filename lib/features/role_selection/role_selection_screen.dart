@@ -16,63 +16,55 @@ class RoleSelectionScreen extends ConsumerWidget {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            return SingleChildScrollView(
+            return Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.lg,
                 vertical: AppSpacing.xl,
               ),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight - AppSpacing.xl * 2,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox.shrink(),
-                    // Role Cards
-                    Column(
-                      children: [
-                        StaggeredFadeSlide(
-                          index: 1,
-                          child: _RoleCard(
-                            title: 'Demo Customer',
-                            subtitle:
-                                'Scan a table QR or enter Demo Table 5 to browse the menu and place an order.',
-                            icon: Icons.qr_code_scanner_rounded,
-                            isPrimary: true,
-                            onTap: () => context.push('/scanner'),
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        StaggeredFadeSlide(
-                          index: 2,
-                          child: _RoleCard(
-                            title: 'Owner & Kitchen Portal',
-                            subtitle:
-                                'Manage live orders, update menu availability, view analytics & table QRs.',
-                            icon: Icons.storefront_rounded,
-                            isPrimary: false,
-                            onTap: () => context.push('/owner-login'),
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: AppSpacing.xl),
-
-                    // Footer note
-                    StaggeredFadeSlide(
-                      index: 3,
-                      child: Center(
-                        child: Text(
-                          'Powered by ScanServe',
-                          style: Theme.of(context).textTheme.bodySmall,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            StaggeredFadeSlide(
+                              index: 1,
+                              child: _RoleCard(
+                                title: 'Demo Customer',
+                                subtitle:
+                                    'Scan a table QR or enter Demo Table 5 to browse the menu and place an order.',
+                                icon: Icons.qr_code_scanner_rounded,
+                                isPrimary: true,
+                                onTap: () => context.push('/scanner'),
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.md),
+                            StaggeredFadeSlide(
+                              index: 2,
+                              child: _RoleCard(
+                                title: 'Owner & Kitchen Portal',
+                                subtitle:
+                                    'Manage live orders, update menu availability, view analytics & table QRs.',
+                                icon: Icons.storefront_rounded,
+                                isPrimary: false,
+                                onTap: () => context.push('/owner-login'),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                  StaggeredFadeSlide(
+                    index: 3,
+                    child: Text(
+                      'Powered by ScanServe',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                ],
               ),
             );
           },
