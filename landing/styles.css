@@ -699,8 +699,14 @@ a {
 
 .section-title {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: clamp(2rem, 3.8vw, 2.8rem);
+  text-align: center;
   margin: 0 0 12px;
+}
+
+#try .hero-subtitle {
+  margin-inline: auto;
+  text-align: center;
 }
 
 .features-grid {
