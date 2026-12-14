@@ -273,7 +273,8 @@ a {
 }
 
 .section-wave-top {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 5;
   background-color: var(--bg);
   align-items: center;
@@ -633,17 +634,10 @@ a {
   z-index: 10;
   background-color: var(--surface-warm);
   box-shadow: 0 -20px 48px rgba(43, 26, 18, 0.12);
-  padding-block: 48px;
-}
-
-#features + .ribbon-marquee + .section {
-  padding-top: 44px;
-  border-top: none;
+  padding-top: 0;
 }
 
 .ribbon-marquee {
-  position: relative;
-  z-index: 10;
   width: 100%;
   overflow: hidden;
   background-color: var(--burgundy);
@@ -651,7 +645,7 @@ a {
   border-top: 1px solid rgba(196, 154, 60, 0.4);
   border-bottom: 1px solid rgba(196, 154, 60, 0.4);
   padding-block: 14px;
-  margin-bottom: 0;
+  margin-bottom: 48px;
 }
 
 .ribbon-track {
@@ -671,6 +665,10 @@ a {
   100% { transform: translateX(-50%); }
 }
 
+#customers {
+  padding-top: 0;
+}
+
 #customers,
 #owners,
 #reliability,
@@ -682,9 +680,6 @@ a {
 
 /* Feature Sections */
 .section {
-  position: relative;
-  z-index: 10;
-  background-color: var(--bg);
   padding-block: 56px;
   border-top: 1px solid var(--border);
 }
