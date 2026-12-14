@@ -298,12 +298,11 @@ a {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
-  height: 140px;
-  z-index: 3;
+  bottom: 0;
+  height: 100%;
+  z-index: 1;
   pointer-events: none;
-  transform-origin: bottom center;
-  transform: scaleY(var(--pour, 0.35));
+  transform: translateY(calc((1 - var(--fill, 0.14)) * 100%));
   transition: transform 0.08s linear;
 }
 
@@ -311,6 +310,7 @@ a {
   width: 100%;
   height: 100%;
   display: block;
+  opacity: 0.22;
 }
 
 .section-full {

@@ -36,14 +36,14 @@ tabs.forEach((tab) => {
   });
 });
 
-// Scroll-linked ivory pour wave on Hero
+// Scroll-linked translucent ivory liquid fill behind Hero text
 const heroPour = document.querySelector('.hero-pour');
 window.addEventListener(
   'scroll',
   () => {
     if (!heroPour || prefersReduced) return;
-    const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.65)));
-    heroPour.style.setProperty('--pour', (0.35 + progress * 1.15).toFixed(3));
+    const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.75)));
+    heroPour.style.setProperty('--fill', (0.14 + progress * 0.86).toFixed(3));
   },
   { passive: true }
 );
