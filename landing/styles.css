@@ -245,15 +245,16 @@ a {
   background-color: var(--burgundy-tint);
 }
 
-/* Sticky Hero Pin + Centered Full-Viewport Burgundy Hero */
+/* Sticky Hero stays still underneath while next section + waves rise over it */
 .hero-pin-wrap {
   position: relative;
-  height: 200svh;
+  height: 100svh;
 }
 
 .hero {
   position: sticky;
   top: 0;
+  z-index: 1;
   overflow: hidden;
   height: 100svh;
   display: flex;
@@ -263,6 +264,27 @@ a {
   background: radial-gradient(circle at 50% 35%, #7D1828 0%, var(--burgundy) 45%, #380810 100%);
   color: var(--bg);
   text-align: center;
+}
+
+.section-wave-top {
+  position: relative;
+  z-index: 5;
+  background-color: var(--bg);
+}
+
+.section-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -179px;
+  height: 180px;
+  pointer-events: none;
+}
+
+.section-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .hero-trail {
