@@ -38,8 +38,10 @@ jobs:
           flutter analyze
           flutter test
 
-      - name: Build Android APK
-        run: flutter build apk --debug
+      - name: Build Android Release APK
+        run: |
+          flutter build apk --release
+          mv build/app/outputs/flutter-apk/app-release.apk "build/app/outputs/flutter-apk/Scan Serve.apk"
 
       - name: Create / Update GitHub Release
         uses: softprops/action-gh-release@v2
@@ -47,6 +49,6 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: ScanServe Build #${{ github.run_number }}
           body: |
-            Automated APK build for commit `${{ github.sha }}`.
+            Automated Release APK build for commit `${{ github.sha }}`.
           files: |
-            build/app/outputs/flutter-apk/app-debug.apk
+            build/app/outputs/flutter-apk/Scan Serve.apk
