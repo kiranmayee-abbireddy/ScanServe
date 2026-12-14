@@ -330,10 +330,10 @@ a {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 120%;
+  height: 220%;
   z-index: 3;
   pointer-events: none;
-  transform: translateY(calc((1 - var(--fill, 0.08)) * 100%));
+  transform: translateY(calc((1 - var(--fill, 0.08)) * 55%));
   transition: transform 0.08s linear;
 }
 
