@@ -145,7 +145,7 @@ a {
   inset: 0;
   z-index: 50;
   background-color: rgba(25, 10, 14, 0.45);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(4px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.22s ease;
