@@ -1,3 +1,14 @@
+// Top morphing navigation on scroll
+const siteHeader = document.querySelector('.site-header');
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle('scrolled', window.scrollY > 40);
+  },
+  { passive: true }
+);
+
 // Tab switcher for Flutter screen previews
 const tabs = document.querySelectorAll('.screen-tab');
 const panels = document.querySelectorAll('.phone-panel');

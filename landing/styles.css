@@ -33,11 +33,29 @@ a {
   padding-inline: 24px;
 }
 
-/* Header */
+/* Morphing Sticky Header */
 .site-header {
-  padding-block: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-block: 16px;
   border-bottom: 1px solid var(--border);
   background-color: var(--bg);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease;
+}
+
+.site-header.scrolled {
+  max-width: 780px;
+  margin-inline: auto;
+  transform: translateY(12px);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background-color: rgba(255, 254, 249, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(43, 26, 18, 0.1);
 }
 
 .header-inner {
