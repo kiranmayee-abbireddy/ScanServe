@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'providers/firebase_providers.dart';
 import 'services/local_storage_service.dart';
+import 'services/notification_service.dart';
 import 'services/seed_service.dart';
 
 Future<void> main() async {
@@ -24,6 +25,7 @@ Future<void> main() async {
 
   final prefs = await SharedPreferences.getInstance();
   final localStorage = LocalStorageService(prefs);
+  await NotificationService.init();
 
   runApp(
     ProviderScope(

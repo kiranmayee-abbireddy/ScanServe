@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../models/order_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/order_providers.dart';
+import '../../../services/notification_service.dart';
 import '../analytics/owner_analytics_screen.dart';
 import '../menu/owner_menu_screen.dart';
 import '../orders/owner_orders_screen.dart';
@@ -67,10 +68,14 @@ class _OwnerShellScreenState extends ConsumerState<OwnerShellScreen> {
     }
   }
 
-  void _showAlert(String message, Color bgColor) {
+  void _showAlert(String message, Color bgColor, {String title = 'ScanServe Kitchen Alert'}) {
     if (!mounted) return;
     HapticFeedback.heavyImpact();
-    SystemSound.play(SystemSoundType.alert);
+    NotificationService.showOrderAlert(
+      id: DateTime.now().millisecondsSinceEpoch.remainder(100000),
+      title: title,
+      body: message,
+    );
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
