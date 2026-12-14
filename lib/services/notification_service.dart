@@ -30,7 +30,7 @@ class NotificationService {
     if (!_initialized) await init();
 
     const androidDetails = AndroidNotificationDetails(
-      'scanserve_orders_v2',
+      'scanserve_orders_v3',
       'Order & Kitchen Alerts',
       channelDescription:
           'Notifications for new orders, unaccepted orders, and prep SLAs',
@@ -42,7 +42,7 @@ class NotificationService {
       ledColor: Color(0xFFC49A3C),
       ledOnMs: 1000,
       ledOffMs: 500,
-      audioAttributesUsage: AudioAttributesUsage.notificationRingtone,
+      sound: RawResourceAndroidNotificationSound('scanserve_chime'),
       enableVibration: true,
       playSound: true,
     );
