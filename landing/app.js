@@ -103,6 +103,15 @@ if (whySection && 'IntersectionObserver' in window) {
   observer.observe(whySection);
 }
 
+// Horizontal side-slider between For Customers & For Owners
+const rolesTrack = document.getElementById('roles-track');
+document.getElementById('to-owners-btn')?.addEventListener('click', () => {
+  rolesTrack?.classList.add('show-owners');
+});
+document.getElementById('to-customers-btn')?.addEventListener('click', () => {
+  rolesTrack?.classList.remove('show-owners');
+});
+
 // Fetch latest release APK from GitHub Releases
 async function loadLatestRelease() {
   const btn = document.getElementById('download-apk-btn');
