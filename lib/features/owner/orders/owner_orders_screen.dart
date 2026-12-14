@@ -119,6 +119,7 @@ class _OwnerOrdersScreenState extends ConsumerState<OwnerOrdersScreen> {
       label: Text(label),
       selected: selected,
       selectedColor: AppColors.burgundy,
+      checkmarkColor: AppColors.ivory,
       labelStyle: TextStyle(
         color: selected ? AppColors.ivory : AppColors.textPrimary,
         fontWeight: FontWeight.w600,

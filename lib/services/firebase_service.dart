@@ -9,14 +9,16 @@ import '../models/table_model.dart';
 
 class FirebaseService {
   final FirebaseFirestore _firestore;
-  static const String _cafeId = 'maison_roast';
+  final String cafeId;
   static const _uuid = Uuid();
 
-  FirebaseService({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+  FirebaseService({
+    FirebaseFirestore? firestore,
+    this.cafeId = 'maison_roast',
+  }) : _firestore = firestore ?? FirebaseFirestore.instance;
 
   DocumentReference<Map<String, dynamic>> get _cafeDoc =>
-      _firestore.collection('cafes').doc(_cafeId);
+      _firestore.collection('cafes').doc(cafeId);
 
   CollectionReference<Map<String, dynamic>> get _categoriesCol =>
       _cafeDoc.collection('categories');
@@ -126,10 +128,12 @@ class FirebaseService {
   Stream<List<OrderModel>> watchTableOrders(int tableNumber) {
     return _ordersCol
         .where('tableNumber', isEqualTo: tableNumber)
-        .orderBy('createdAt', descending: true)
-        .limit(10)
         .snapshots()
-        .map((snap) => snap.docs.map(OrderModel.fromDoc).toList());
+        .map((snap) {
+      final list = snap.docs.map(OrderModel.fromDoc).toList();
+      list.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      return list;
+    });
   }
 
   /// Creates an order by validating item prices against Firestore's current

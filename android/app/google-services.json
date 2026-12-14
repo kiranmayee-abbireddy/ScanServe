@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "179372235739",
+    "project_id": "scan-serve-2d7d2",
+    "storage_bucket": "scan-serve-2d7d2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:179372235739:android:8b8cedf9466eced6cf25fe",
+        "android_client_info": {
+          "package_name": "com.scanserve.scanserve"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCygJLp_DyHsCeQ52JEht95hA9pla8t6wk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

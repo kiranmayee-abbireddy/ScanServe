@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
@@ -40,7 +41,12 @@ class _ScanServeButtonState extends State<ScanServeButton> {
         (widget.isOutlined ? AppColors.burgundy : AppColors.ivory);
 
     return GestureDetector(
-      onTapDown: isDisabled ? null : (_) => setState(() => _pressed = true),
+      onTapDown: isDisabled
+          ? null
+          : (_) {
+              HapticFeedback.lightImpact();
+              setState(() => _pressed = true);
+            },
       onTapUp: isDisabled ? null : (_) => setState(() => _pressed = false),
       onTapCancel: isDisabled ? null : () => setState(() => _pressed = false),
       child: AnimatedScale(

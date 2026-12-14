@@ -1,22 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/scanserve_badge.dart';
 import '../../core/widgets/staggered_fade_slide.dart';
-import '../../providers/cafe_providers.dart';
 
 class RoleSelectionScreen extends ConsumerWidget {
   const RoleSelectionScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final cafeAsync = ref.watch(cafeConfigProvider);
-    final cafeName = cafeAsync.value?.name ?? 'Sri Sai Tiffin Center';
-    final tagline = cafeAsync.value?.tagline ??
-        'Authentic South Indian Filter Coffee & Tiffins';
-
     return Scaffold(
       backgroundColor: AppColors.ivory,
       body: SafeArea(
@@ -83,19 +78,19 @@ class RoleSelectionScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: AppSpacing.xxl),
                           const ScanServeBadge(
-                            label: 'LIVE DEMO CAFE',
+                            label: 'MULTI-CAFE PLATFORM',
                             backgroundColor: AppColors.burgundyTint,
                             textColor: AppColors.burgundy,
                             icon: Icons.verified_rounded,
                           ),
                           const SizedBox(height: AppSpacing.md),
                           Text(
-                            cafeName,
+                            'Dine. Scan. Savor.',
                             style: Theme.of(context).textTheme.displayLarge,
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
-                            tagline,
+                            'Scan your table QR to browse your cafe\'s menu, or sign in as an owner with your Cafe ID.',
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyLarge
@@ -184,7 +179,10 @@ class _RoleCardState extends State<_RoleCard> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTapDown: (_) => setState(() => _pressed = true),
+      onTapDown: (_) {
+        HapticFeedback.lightImpact();
+        setState(() => _pressed = true);
+      },
       onTapUp: (_) => setState(() => _pressed = false),
       onTapCancel: () => setState(() => _pressed = false),
       onTap: widget.onTap,

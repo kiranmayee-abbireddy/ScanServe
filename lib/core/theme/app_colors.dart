@@ -6,26 +6,26 @@ class AppColors {
   AppColors._();
 
   // Primary Brand Colors
-  static const Color burgundy = Color(0xFF5C1624);
-  static const Color burgundyDark = Color(0xFF3E0D17);
-  static const Color burgundyLight = Color(0xFF7D2436);
-  static const Color burgundyTint = Color(0xFFF6EAEC);
+  static const Color burgundy = Color(0xFF6B1220);
+  static const Color burgundyDark = Color(0xFF4A0C16);
+  static const Color burgundyLight = Color(0xFF8A2232);
+  static const Color burgundyTint = Color(0xFFF3E2E4);
 
   // Warm Surfaces
-  static const Color ivory = Color(0xFFFAF6F0);
-  static const Color cream = Color(0xFFF3ECE1);
-  static const Color creamDark = Color(0xFFE6DDD0);
-  static const Color surfaceWhite = Color(0xFFFFFDF9);
+  static const Color ivory = Color(0xFFFFF8EC);
+  static const Color cream = Color(0xFFF7EBD3);
+  static const Color creamDark = Color(0xFFEAD9BA);
+  static const Color surfaceWhite = Color(0xFFFFFEF9);
 
   // Restrained Gold Accents
-  static const Color gold = Color(0xFFC59B43);
+  static const Color gold = Color(0xFFC49A3C);
   static const Color goldLight = Color(0xFFEBD9B0);
   static const Color goldDark = Color(0xFF9C7628);
 
   // Typography & Neutrals
-  static const Color textPrimary = Color(0xFF231815);
-  static const Color textSecondary = Color(0xFF635652);
-  static const Color textMuted = Color(0xFF968A86);
+  static const Color textPrimary = Color(0xFF2B1A12);
+  static const Color textSecondary = Color(0xFF7A6A5E);
+  static const Color textMuted = Color(0xFF9E8E82);
   static const Color border = Color(0xFFE4DBD0);
   static const Color divider = Color(0xFFEDE5DA);
 

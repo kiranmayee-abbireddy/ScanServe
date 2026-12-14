@@ -24,9 +24,10 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
     super.dispose();
   }
 
-  Future<void> _selectTable(int tableNumber) async {
+  Future<void> _selectTable(int tableNumber, {String cafeId = 'maison_roast'}) async {
     if (_handledScan) return;
     _handledScan = true;
+    await ref.read(activeCafeIdProvider.notifier).setCafeId(cafeId);
     await ref.read(activeTableProvider.notifier).setTable(tableNumber);
     if (mounted) {
       context.go('/menu');
@@ -38,21 +39,33 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
     for (final barcode in capture.barcodes) {
       final raw = barcode.rawValue;
       if (raw == null) continue;
-      final parsed = _parseTableNumber(raw);
+      final parsed = _parseQr(raw);
       if (parsed != null) {
-        _selectTable(parsed);
+        _selectTable(parsed.$2, cafeId: parsed.$1);
         break;
       }
     }
   }
 
-  int? _parseTableNumber(String raw) {
+  (String, int)? _parseQr(String raw) {
     final trimmed = raw.trim();
+    if (trimmed.startsWith('scanserve://cafe/')) {
+      final parts = trimmed.replaceFirst('scanserve://cafe/', '').split('/table/');
+      if (parts.length == 2) {
+        final table = int.tryParse(parts[1]);
+        if (table != null && parts[0].isNotEmpty) {
+          return (parts[0], table);
+        }
+      }
+    }
     if (trimmed.startsWith('scanserve://table/')) {
       final numStr = trimmed.replaceFirst('scanserve://table/', '');
-      return int.tryParse(numStr);
+      final table = int.tryParse(numStr);
+      if (table != null) return ('maison_roast', table);
     }
-    return int.tryParse(trimmed);
+    final plain = int.tryParse(trimmed);
+    if (plain != null) return ('maison_roast', plain);
+    return null;
   }
 
   @override

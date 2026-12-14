@@ -1,10 +1,13 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/dietary_indicator.dart';
+import '../../../core/widgets/dish_image.dart';
 import '../../../core/widgets/scanserve_button.dart';
 import '../../../core/widgets/scanserve_empty_state.dart';
 import '../../../core/widgets/scanserve_error_state.dart';
@@ -166,6 +169,7 @@ class OwnerMenuScreen extends ConsumerWidget {
     final priceCtrl = TextEditingController(
       text: existing != null ? existing.price.toStringAsFixed(0) : '',
     );
+    String uploadedImage = existing?.imageUrl ?? '';
     String selectedCatId = existing?.categoryId ??
         (categories.isNotEmpty ? categories.first.id : 'tiffins');
     bool isVeg = existing?.isVeg ?? true;
@@ -212,6 +216,9 @@ class OwnerMenuScreen extends ConsumerWidget {
                       initialValue: categories.any((c) => c.id == selectedCatId)
                           ? selectedCatId
                           : categories.first.id,
+                      dropdownColor: AppColors.surfaceWhite,
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                      iconEnabledColor: AppColors.burgundy,
                       decoration: const InputDecoration(labelText: 'Category'),
                       items: categories
                           .map((c) => DropdownMenuItem(
@@ -225,6 +232,42 @@ class OwnerMenuScreen extends ConsumerWidget {
                         }
                       },
                     ),
+                  const SizedBox(height: AppSpacing.sm),
+                  OutlinedButton.icon(
+                    onPressed: () async {
+                      final picker = ImagePicker();
+                      final picked = await picker.pickImage(
+                        source: ImageSource.gallery,
+                        maxWidth: 600,
+                        maxHeight: 600,
+                        imageQuality: 70,
+                      );
+                      if (picked != null) {
+                        final bytes = await picked.readAsBytes();
+                        setModalState(() {
+                          uploadedImage =
+                              'data:image/jpeg;base64,${base64Encode(bytes)}';
+                        });
+                      }
+                    },
+                    icon: const Icon(Icons.add_a_photo_outlined, size: 18),
+                    label: Text(
+                      uploadedImage.isEmpty
+                          ? 'Upload Dish Photo'
+                          : 'Change Dish Photo',
+                    ),
+                  ),
+                  if (uploadedImage.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacing.xs),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                      child: DishImage(
+                        imageUrl: uploadedImage,
+                        height: 120,
+                        width: double.infinity,
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: AppSpacing.sm),
                   TextFormField(
                     controller: descCtrl,
@@ -257,7 +300,7 @@ class OwnerMenuScreen extends ConsumerWidget {
                         name: nameCtrl.text.trim(),
                         description: descCtrl.text.trim(),
                         price: double.parse(priceCtrl.text.trim()),
-                        imageUrl: existing?.imageUrl ?? '',
+                        imageUrl: uploadedImage,
                         isVeg: isVeg,
                         isAvailable: existing?.isAvailable ?? true,
                         isBestseller: isBestseller,

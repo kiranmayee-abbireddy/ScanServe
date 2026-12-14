@@ -3,6 +3,7 @@ import '../models/cafe_config.dart';
 import '../models/category_model.dart';
 import '../models/menu_item_model.dart';
 import '../models/table_model.dart';
+import 'cart_provider.dart';
 import 'firebase_providers.dart';
 
 final cafeConfigProvider = StreamProvider<CafeConfig>((ref) {
@@ -20,6 +21,26 @@ final menuItemsProvider = StreamProvider<List<MenuItemModel>>((ref) {
 final tablesProvider = StreamProvider<List<TableModel>>((ref) {
   return ref.watch(firebaseServiceProvider).watchTables();
 });
+
+final activeCafeIdProvider = NotifierProvider<ActiveCafeIdNotifier, String>(
+  ActiveCafeIdNotifier.new,
+);
+
+class ActiveCafeIdNotifier extends Notifier<String> {
+  @override
+  String build() {
+    return ref.read(localStorageServiceProvider).loadActiveCafeId();
+  }
+
+  Future<void> setCafeId(String cafeId) async {
+    final cleaned = cafeId.trim().isEmpty ? 'maison_roast' : cafeId.trim();
+    if (cleaned != state) {
+      await ref.read(cartProvider.notifier).clearCart();
+    }
+    state = cleaned;
+    await ref.read(localStorageServiceProvider).saveActiveCafeId(cleaned);
+  }
+}
 
 final activeTableProvider = NotifierProvider<ActiveTableNotifier, int?>(
   ActiveTableNotifier.new,

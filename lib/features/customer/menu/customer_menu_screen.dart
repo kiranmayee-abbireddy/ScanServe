@@ -43,7 +43,7 @@ class _CustomerMenuScreenState extends ConsumerState<CustomerMenuScreen> {
     final categoriesAsync = ref.watch(categoriesProvider);
     final menuAsync = ref.watch(menuItemsProvider);
     final tableNumber = ref.watch(activeTableProvider) ?? 5;
-    final activeOrderAsync = ref.watch(activeOrderProvider);
+    final tableOrdersAsync = ref.watch(tableOrdersProvider);
 
     final cafeName = cafeAsync.value?.name ?? 'Sri Sai Tiffin Center';
 
@@ -108,14 +108,20 @@ class _CustomerMenuScreenState extends ConsumerState<CustomerMenuScreen> {
               ),
             ),
 
-            // Active Order Banner
-            activeOrderAsync.when(
-              data: (order) {
-                if (order == null ||
-                    order.status == OrderStatus.completed ||
-                    order.status == OrderStatus.cancelled) {
+            // Active Orders Banner
+            tableOrdersAsync.when(
+              data: (orders) {
+                final activeOrders = orders
+                    .where((o) =>
+                        o.status != OrderStatus.completed &&
+                        o.status != OrderStatus.cancelled)
+                    .toList();
+                if (activeOrders.isEmpty) {
                   return const SizedBox.shrink();
                 }
+                final label = activeOrders.length == 1
+                    ? 'Order ${activeOrders.first.orderNumber} • ${activeOrders.first.status.name.toUpperCase()}'
+                    : '${activeOrders.length} Active Orders at Table $tableNumber';
                 return Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.md,
@@ -143,7 +149,7 @@ class _CustomerMenuScreenState extends ConsumerState<CustomerMenuScreen> {
                           const SizedBox(width: AppSpacing.sm),
                           Expanded(
                             child: Text(
-                              'Order ${order.orderNumber} • ${order.status.name.toUpperCase()}',
+                              label,
                               style: Theme.of(context)
                                   .textTheme
                                   .labelLarge

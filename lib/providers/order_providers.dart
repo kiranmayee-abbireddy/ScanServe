@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/order_model.dart';
+import 'cafe_providers.dart';
 import 'firebase_providers.dart';
 
 final ordersProvider = StreamProvider<List<OrderModel>>((ref) {
@@ -27,4 +28,9 @@ final activeOrderProvider = StreamProvider<OrderModel?>((ref) {
     return Stream.value(null);
   }
   return ref.watch(firebaseServiceProvider).watchOrder(orderId);
+});
+
+final tableOrdersProvider = StreamProvider<List<OrderModel>>((ref) {
+  final tableNumber = ref.watch(activeTableProvider) ?? 5;
+  return ref.watch(firebaseServiceProvider).watchTableOrders(tableNumber);
 });

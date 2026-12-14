@@ -17,12 +17,14 @@ class OwnerLoginScreen extends ConsumerStatefulWidget {
 
 class _OwnerLoginScreenState extends ConsumerState<OwnerLoginScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _cafeIdController = TextEditingController(text: 'maison_roast');
   final _pinController = TextEditingController();
   bool _isLoading = false;
   String? _errorMessage;
 
   @override
   void dispose() {
+    _cafeIdController.dispose();
     _pinController.dispose();
     super.dispose();
   }
@@ -34,15 +36,22 @@ class _OwnerLoginScreenState extends ConsumerState<OwnerLoginScreen> {
       _errorMessage = null;
     });
 
-    final ok =
-        await ref.read(ownerAuthProvider.notifier).verifyPin(_pinController.text);
-    if (!mounted) return;
-    setState(() => _isLoading = false);
-
-    if (ok) {
-      context.go('/owner');
-    } else {
-      setState(() => _errorMessage = 'Incorrect PIN. Demo PIN is 1234.');
+    try {
+      final ok = await ref
+          .read(ownerAuthProvider.notifier)
+          .verifyPin(_cafeIdController.text, _pinController.text);
+      if (!mounted) return;
+      if (ok) {
+        context.go('/owner');
+      } else {
+        setState(() => _errorMessage = 'Incorrect PIN. Demo PIN is 1234.');
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _errorMessage = 'Login error: $e');
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
@@ -98,12 +107,22 @@ class _OwnerLoginScreenState extends ConsumerState<OwnerLoginScreen> {
                     const SizedBox(height: AppSpacing.md),
                     const Center(
                       child: ScanServeBadge(
-                        label: 'DEMO PIN: 1234',
+                        label: 'DEMO: maison_roast • PIN 1234',
                         backgroundColor: AppColors.goldLight,
                         textColor: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xl),
+                    TextFormField(
+                      controller: _cafeIdController,
+                      decoration: const InputDecoration(
+                        labelText: 'Cafe ID',
+                        hintText: 'e.g. maison_roast',
+                        prefixIcon: Icon(Icons.storefront_outlined),
+                      ),
+                      validator: (v) => Validators.requiredField(v, 'Cafe ID'),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
                     TextFormField(
                       controller: _pinController,
                       keyboardType: TextInputType.number,
@@ -136,6 +155,11 @@ class _OwnerLoginScreenState extends ConsumerState<OwnerLoginScreen> {
                       label: 'Unlock Dashboard',
                       isLoading: _isLoading,
                       onPressed: _login,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    TextButton(
+                      onPressed: () => context.push('/owner-signup'),
+                      child: const Text('New cafe? Register & Set Up'),
                     ),
                   ],
                 ),

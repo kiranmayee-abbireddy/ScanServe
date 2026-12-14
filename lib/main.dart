@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,7 +13,10 @@ Future<void> main() async {
 
   try {
     await Firebase.initializeApp();
-    // Seed Sri Sai Tiffin Center demo data if Firestore is empty
+    if (FirebaseAuth.instance.currentUser == null) {
+      await FirebaseAuth.instance.signInAnonymously();
+    }
+    // Seed demo cafe data if Firestore is empty
     await SeedService().seedDemoDataIfEmpty();
   } catch (e) {
     debugPrint('Firebase initialization warning: $e');

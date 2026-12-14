@@ -17,7 +17,7 @@ class OrderTrackingScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final orderAsync = ref.watch(activeOrderProvider);
+    final ordersAsync = ref.watch(tableOrdersProvider);
 
     return Scaffold(
       backgroundColor: AppColors.ivory,
@@ -34,7 +34,7 @@ class OrderTrackingScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: orderAsync.when(
+      body: ordersAsync.when(
         loading: () => const Padding(
           padding: AppSpacing.screenPadding,
           child: Column(
@@ -47,22 +47,52 @@ class OrderTrackingScreen extends ConsumerWidget {
         ),
         error: (err, _) => ScanServeErrorState(
           message: err.toString(),
-          onRetry: () => ref.invalidate(activeOrderProvider),
+          onRetry: () => ref.invalidate(tableOrdersProvider),
         ),
-        data: (order) {
-          if (order == null) {
+        data: (orders) {
+          if (orders.isEmpty) {
             return ScanServeEmptyState(
               icon: Icons.receipt_long_outlined,
-              title: 'No active order',
+              title: 'No active orders',
               subtitle: 'Place an order from the menu to track it live here.',
               actionLabel: 'Back to Menu',
               onAction: () => context.go('/menu'),
             );
           }
 
+          final activeOrders = orders
+              .where((o) =>
+                  o.status != OrderStatus.completed &&
+                  o.status != OrderStatus.cancelled)
+              .toList();
+          final displayOrders =
+              activeOrders.isNotEmpty ? activeOrders : [orders.first];
+
           return ListView(
             padding: AppSpacing.screenPadding,
             children: [
+              for (int i = 0; i < displayOrders.length; i++) ...[
+                _buildOrderCard(context, displayOrders[i]),
+                if (i < displayOrders.length - 1)
+                  const SizedBox(height: AppSpacing.xl),
+              ],
+              const SizedBox(height: AppSpacing.lg),
+              ScanServeButton(
+                label: 'Order More Items',
+                isOutlined: true,
+                onPressed: () => context.go('/menu'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildOrderCard(BuildContext context, OrderModel order) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
               // Order Header Card
               Container(
                 padding: const EdgeInsets.all(AppSpacing.lg),
@@ -232,19 +262,8 @@ class OrderTrackingScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-
-              const SizedBox(height: AppSpacing.lg),
-
-              ScanServeButton(
-                label: 'Order More Items',
-                isOutlined: true,
-                onPressed: () => context.go('/menu'),
-              ),
             ],
           );
-        },
-      ),
-    );
   }
 
   String _statusHeadline(OrderStatus status) {
@@ -288,9 +307,9 @@ class _StatusStep extends StatelessWidget {
         Column(
           children: [
             AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
-              width: 24,
-              height: 24,
+              duration: const Duration(milliseconds: 300),
+              width: 26,
+              height: 26,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isDone ? AppColors.burgundy : AppColors.cream,
@@ -300,6 +319,15 @@ class _StatusStep extends StatelessWidget {
                       : (isDone ? AppColors.burgundy : AppColors.border),
                   width: isCurrent ? 2.5 : 1.5,
                 ),
+                boxShadow: isCurrent
+                    ? [
+                        BoxShadow(
+                          color: AppColors.gold.withValues(alpha: 0.45),
+                          blurRadius: 10,
+                          spreadRadius: 1,
+                        ),
+                      ]
+                    : null,
               ),
               child: isDone
                   ? const Icon(Icons.check_rounded,

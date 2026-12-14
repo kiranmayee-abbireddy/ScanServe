@@ -34,6 +34,13 @@ class MenuItemCard extends StatelessWidget {
             color: AppColors.surfaceWhite,
             borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
             border: Border.all(color: AppColors.border),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.textPrimary.withValues(alpha: 0.04),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,21 +102,24 @@ class MenuItemCard extends StatelessWidget {
                 width: 112,
                 child: Column(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                      child: item.imageUrl.isNotEmpty
-                          ? CachedNetworkImage(
-                              imageUrl: item.imageUrl,
-                              width: 112,
-                              height: 98,
-                              fit: BoxFit.cover,
-                              placeholder: (_, _) => const ScanServeShimmer(
+                    Hero(
+                      tag: 'dish_${item.id}',
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                        child: item.imageUrl.isNotEmpty
+                            ? CachedNetworkImage(
+                                imageUrl: item.imageUrl,
                                 width: 112,
                                 height: 98,
-                              ),
-                              errorWidget: (_, _, _) => _fallbackImage(),
-                            )
-                          : _fallbackImage(),
+                                fit: BoxFit.cover,
+                                placeholder: (_, _) => const ScanServeShimmer(
+                                  width: 112,
+                                  height: 98,
+                                ),
+                                errorWidget: (_, _, _) => _fallbackImage(),
+                              )
+                            : _fallbackImage(),
+                      ),
                     ),
                     const SizedBox(height: 8),
                     if (!available)

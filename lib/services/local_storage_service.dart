@@ -4,6 +4,7 @@ import '../models/cart_item_model.dart';
 
 class LocalStorageService {
   static const String _cartKey = 'scanserve_cart_items';
+  static const String _cafeIdKey = 'scanserve_active_cafe_id';
   static const String _tableKey = 'scanserve_active_table';
   static const String _activeOrderIdKey = 'scanserve_active_order_id';
 
@@ -32,6 +33,14 @@ class LocalStorageService {
 
   Future<void> clearCart() async {
     await _prefs.remove(_cartKey);
+  }
+
+  Future<void> saveActiveCafeId(String cafeId) async {
+    await _prefs.setString(_cafeIdKey, cafeId);
+  }
+
+  String loadActiveCafeId() {
+    return _prefs.getString(_cafeIdKey) ?? 'maison_roast';
   }
 
   Future<void> saveActiveTable(int tableNumber) async {
