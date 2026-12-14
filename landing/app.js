@@ -43,7 +43,7 @@ window.addEventListener(
   () => {
     if (!heroPour || prefersReduced) return;
     const progress = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
-    heroPour.style.setProperty('--fill', (0.08 + progress * 1.12).toFixed(3));
+    heroPour.style.setProperty('--fill', progress.toFixed(3));
   },
   { passive: true }
 );

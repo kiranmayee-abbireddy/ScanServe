@@ -333,7 +333,7 @@ a {
   height: 150%;
   z-index: 1;
   pointer-events: none;
-  transform: translateY(calc((1 - var(--fill, 0.08)) * 85%));
+  transform: translateY(calc((1 - var(--fill, 0)) * 100%));
   transition: transform 0.08s linear;
 }
 
