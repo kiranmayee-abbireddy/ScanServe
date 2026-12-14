@@ -821,15 +821,15 @@ a {
 
 .gallery-back-ribbon {
   position: absolute;
-  top: 108px;
+  top: 120px;
   left: -10%;
   width: 120%;
   overflow: hidden;
   background-color: var(--burgundy);
-  padding-block: 14px;
-  transform: rotate(2.5deg);
+  padding-block: 18px;
+  transform: rotate(6.5deg);
   z-index: 0;
-  opacity: 0.92;
+  opacity: 0.96;
 }
 
 .gallery-back-track {
