@@ -868,6 +868,47 @@ a {
   }
 }
 
+/* 3-Row Opposing Carousel Wall */
+.carousel-wall-section {
+  overflow: hidden;
+  padding-block: 64px;
+}
+
+.carousel-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.wall-row {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+}
+
+.wall-row img {
+  width: 170px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--gold-light);
+  box-shadow: 0 10px 22px rgba(43, 26, 18, 0.12);
+}
+
+.wall-left {
+  animation: ribbonScroll 26s linear infinite;
+}
+
+.wall-right {
+  animation: ribbonScrollReverse 26s linear infinite;
+}
+
+@keyframes ribbonScrollReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
 #reliability,
 .site-footer {
   position: relative;
