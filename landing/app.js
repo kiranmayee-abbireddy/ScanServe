@@ -1,30 +1,23 @@
-// Top morphing navigation on scroll + spring-bounce menu toggle
-const siteHeader = document.querySelector('.site-header');
+// Compact floating pill + blurred backdrop + spring-bounce modal
 const navToggle = document.getElementById('nav-toggle');
-const morphNavLinks = document.querySelectorAll('#morph-nav a');
+const navModal = document.getElementById('nav-modal');
+const navBackdrop = document.getElementById('nav-backdrop');
 
-window.addEventListener(
-  'scroll',
-  () => {
-    if (!siteHeader) return;
-    siteHeader.classList.toggle('scrolled', window.scrollY > 40);
-  },
-  { passive: true }
-);
+function setMenuOpen(open) {
+  if (!navModal || !navBackdrop || !navToggle) return;
+  navModal.hidden = !open;
+  navBackdrop.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+}
 
 navToggle?.addEventListener('click', () => {
-  if (!siteHeader) return;
-  const isOpen = siteHeader.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', String(isOpen));
-  navToggle.textContent = isOpen ? 'Close' : 'Menu';
+  const isOpen = navModal?.hidden === false;
+  setMenuOpen(!isOpen);
 });
 
-morphNavLinks.forEach((link) => {
-  link.addEventListener('click', () => {
-    siteHeader?.classList.remove('open');
-    navToggle?.setAttribute('aria-expanded', 'false');
-    if (navToggle) navToggle.textContent = 'Menu';
-  });
+navBackdrop?.addEventListener('click', () => setMenuOpen(false));
+navModal?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setMenuOpen(false));
 });
 
 // Tab switcher for Flutter screen previews

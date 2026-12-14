@@ -33,63 +33,38 @@ a {
   padding-inline: 24px;
 }
 
-/* Morphing Sticky Header */
+/* Compact Center-Aligned Floating Pill Header */
 .site-header {
   position: sticky;
-  top: 0;
-  z-index: 50;
-  padding-block: 16px;
-  border-bottom: 1px solid var(--border);
-  background-color: var(--bg);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.28s ease;
+  top: 14px;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding-inline: 16px;
 }
 
-.site-header.scrolled {
-  max-width: 780px;
-  margin-inline: auto;
-  transform: translateY(12px);
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 10px 8px 16px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background-color: rgba(255, 254, 249, 0.92);
   backdrop-filter: blur(12px);
-  box-shadow: 0 12px 32px rgba(43, 26, 18, 0.1);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--burgundy);
-}
-
-.brand-mark img {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
+  box-shadow: 0 10px 28px rgba(43, 26, 18, 0.08);
 }
 
 .nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--border);
-  background-color: var(--surface);
+  background-color: var(--surface-warm);
   color: var(--burgundy);
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 8px 16px;
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
   cursor: pointer;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 0.2s ease;
@@ -97,40 +72,69 @@ a {
 
 .nav-toggle:hover {
   background-color: var(--burgundy-tint);
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
-.morph-nav {
-  display: none;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 20px;
-  padding: 14px 24px 6px;
-  border-top: 1px solid var(--border);
-  margin-top: 12px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  transform-origin: top center;
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(43, 26, 18, 0.22);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
 }
 
-.site-header.open .morph-nav {
+.nav-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-modal {
+  position: fixed;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.88);
+  z-index: 65;
+  width: min(320px, calc(100vw - 32px));
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px;
   display: flex;
-  animation: navBounceIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 24px 48px rgba(43, 26, 18, 0.18);
+  animation: modalBounceIn 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-.morph-nav a:hover {
+.nav-modal[hidden] {
+  display: none;
+}
+
+.nav-modal a {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-modal a:hover {
+  background-color: var(--burgundy-tint);
   color: var(--burgundy);
 }
 
-@keyframes navBounceIn {
+@keyframes modalBounceIn {
   0% {
     opacity: 0;
-    transform: scaleY(0.75) translateY(-8px);
+    transform: translateX(-50%) scale(0.86) translateY(-10px);
   }
   100% {
     opacity: 1;
-    transform: scaleY(1) translateY(0);
+    transform: translateX(-50%) scale(1) translateY(0);
   }
 }
 
