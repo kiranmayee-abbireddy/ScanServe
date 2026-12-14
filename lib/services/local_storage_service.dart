@@ -7,6 +7,7 @@ class LocalStorageService {
   static const String _cafeIdKey = 'scanserve_active_cafe_id';
   static const String _tableKey = 'scanserve_active_table';
   static const String _activeOrderIdKey = 'scanserve_active_order_id';
+  static const String _ownerLoggedInKey = 'scanserve_owner_logged_in';
 
   final SharedPreferences _prefs;
 
@@ -61,5 +62,13 @@ class LocalStorageService {
 
   String? loadActiveOrderId() {
     return _prefs.getString(_activeOrderIdKey);
+  }
+
+  Future<void> saveOwnerLoggedIn(bool value) async {
+    await _prefs.setBool(_ownerLoggedInKey, value);
+  }
+
+  bool loadOwnerLoggedIn() {
+    return _prefs.getBool(_ownerLoggedInKey) ?? false;
   }
 }

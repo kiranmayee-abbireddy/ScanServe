@@ -9,6 +9,7 @@ import '../../../core/widgets/scanserve_button.dart';
 import '../../../models/cafe_config.dart';
 import '../../../models/category_model.dart';
 import '../../../models/table_model.dart';
+import '../../../providers/auth_provider.dart';
 import '../../../providers/cafe_providers.dart';
 
 class OwnerSignupScreen extends ConsumerStatefulWidget {
@@ -115,6 +116,7 @@ class _OwnerSignupScreenState extends ConsumerState<OwnerSignupScreen> {
 
       await batch.commit();
       await ref.read(activeCafeIdProvider.notifier).setCafeId(cafeId);
+      await ref.read(ownerAuthProvider.notifier).setLoggedIn(true);
 
       if (mounted) {
         context.go('/owner');

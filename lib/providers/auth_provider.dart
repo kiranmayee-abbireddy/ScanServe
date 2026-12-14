@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/firebase_service.dart';
 import 'cafe_providers.dart';
+import 'firebase_providers.dart';
 
 final ownerAuthProvider = NotifierProvider<OwnerAuthNotifier, bool>(
   OwnerAuthNotifier.new,
@@ -8,7 +9,7 @@ final ownerAuthProvider = NotifierProvider<OwnerAuthNotifier, bool>(
 
 class OwnerAuthNotifier extends Notifier<bool> {
   @override
-  bool build() => false;
+  bool build() => ref.read(localStorageServiceProvider).loadOwnerLoggedIn();
 
   Future<bool> verifyPin(String cafeId, String enteredPin) async {
     final normalizedId = cafeId.trim().toLowerCase();
@@ -23,13 +24,18 @@ class OwnerAuthNotifier extends Notifier<bool> {
       // Fallback to default demo PIN if Firestore is unreachable/permission-denied
     }
     if (enteredPin.trim() == expectedPin) {
-      state = true;
+      await setLoggedIn(true);
       return true;
     }
     return false;
   }
 
-  void logout() {
-    state = false;
+  Future<void> setLoggedIn(bool value) async {
+    state = value;
+    await ref.read(localStorageServiceProvider).saveOwnerLoggedIn(value);
+  }
+
+  Future<void> logout() async {
+    await setLoggedIn(false);
   }
 }

@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_colors.dart';
+import '../../providers/auth_provider.dart';
+import '../owner/shell/owner_shell_screen.dart';
 import '../role_selection/role_selection_screen.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
+class _SplashScreenState extends ConsumerState<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _curtainCtrl;
   late final Animation<Offset> _curtainSlide;
@@ -57,10 +60,14 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    final isOwnerLoggedIn = ref.watch(ownerAuthProvider);
+
     return Stack(
       children: [
-        // Entry page sits underneath, revealed as the curtain rises
-        const RoleSelectionScreen(),
+        // Entry page (or Owner Dashboard if already logged in) sits underneath
+        isOwnerLoggedIn
+            ? const OwnerShellScreen()
+            : const RoleSelectionScreen(),
 
         // Scalloped Burgundy Stage Curtain with Gold Trim & Tassels
         if (!_curtainDone)
