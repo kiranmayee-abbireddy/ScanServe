@@ -245,11 +245,15 @@ a {
   background-color: var(--burgundy-tint);
 }
 
-/* Centered Burgundy Hero + Cursor Food Trail */
+/* Centered Full-Viewport Burgundy Hero + Cursor Food Trail */
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: 148px 110px;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 96px 64px;
   background: radial-gradient(circle at 50% 35%, #7D1828 0%, var(--burgundy) 45%, #380810 100%);
   color: var(--bg);
   text-align: center;
@@ -300,10 +304,11 @@ a {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5vw, 4.2rem);
-  line-height: 1.08;
+  font-size: clamp(3rem, 6.5vw, 5.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   font-weight: 700;
-  max-width: 16ch;
+  max-width: 15ch;
   margin: 0 0 20px;
   color: var(--bg);
   overflow-wrap: break-word;
