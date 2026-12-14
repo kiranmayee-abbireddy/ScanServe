@@ -36,6 +36,18 @@ tabs.forEach((tab) => {
   });
 });
 
+// Scroll-linked ivory pour wave on Hero
+const heroPour = document.querySelector('.hero-pour');
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!heroPour || prefersReduced) return;
+    const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.65)));
+    heroPour.style.setProperty('--pour', (0.35 + progress * 1.15).toFixed(3));
+  },
+  { passive: true }
+);
+
 // Cursor food-photo trail in Hero
 const hero = document.getElementById('hero');
 const heroTrail = document.getElementById('hero-trail');
