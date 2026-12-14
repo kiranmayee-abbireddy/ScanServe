@@ -20,6 +20,7 @@ class _OwnerLoginScreenState extends ConsumerState<OwnerLoginScreen> {
   final _cafeIdController = TextEditingController(text: 'maison_roast');
   final _pinController = TextEditingController();
   bool _isLoading = false;
+  bool _obscurePin = true;
   String? _errorMessage;
 
   @override
@@ -126,15 +127,24 @@ class _OwnerLoginScreenState extends ConsumerState<OwnerLoginScreen> {
                     TextFormField(
                       controller: _pinController,
                       keyboardType: TextInputType.number,
-                      obscureText: true,
+                      obscureText: _obscurePin,
                       maxLength: 4,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                             letterSpacing: 12,
                           ),
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: '4-Digit PIN',
                         counterText: '',
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscurePin
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                          ),
+                          onPressed: () =>
+                              setState(() => _obscurePin = !_obscurePin),
+                        ),
                       ),
                       validator: Validators.pinValidator,
                       onFieldSubmitted: (_) => _login(),

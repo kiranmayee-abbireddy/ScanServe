@@ -66,29 +66,11 @@ class _CustomerMenuScreenState extends ConsumerState<CustomerMenuScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            ScanServeBadge(
-                              label: 'TABLE $tableNumber',
-                              backgroundColor: AppColors.burgundyTint,
-                              textColor: AppColors.burgundy,
-                              icon: Icons.table_restaurant_rounded,
-                            ),
-                            const SizedBox(width: 8),
-                            GestureDetector(
-                              onTap: () => context.go('/'),
-                              child: Text(
-                                'Switch Role',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelSmall
-                                    ?.copyWith(
-                                      color: AppColors.textSecondary,
-                                      decoration: TextDecoration.underline,
-                                    ),
-                              ),
-                            ),
-                          ],
+                        ScanServeBadge(
+                          label: 'TABLE $tableNumber',
+                          backgroundColor: AppColors.burgundyTint,
+                          textColor: AppColors.burgundy,
+                          icon: Icons.table_restaurant_rounded,
                         ),
                         const SizedBox(height: 6),
                         Text(
@@ -102,6 +84,12 @@ class _CustomerMenuScreenState extends ConsumerState<CustomerMenuScreen> {
                     tooltip: 'Change Table',
                     onPressed: () => context.push('/scanner'),
                     icon: const Icon(Icons.qr_code_scanner_rounded),
+                    color: AppColors.burgundy,
+                  ),
+                  IconButton(
+                    tooltip: 'Switch Role',
+                    onPressed: () => context.go('/'),
+                    icon: const Icon(Icons.swap_horiz_rounded),
                     color: AppColors.burgundy,
                   ),
                 ],
@@ -187,36 +175,46 @@ class _CustomerMenuScreenState extends ConsumerState<CustomerMenuScreen> {
                 horizontal: AppSpacing.md,
                 vertical: AppSpacing.xs,
               ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _searchController,
-                      onChanged: (val) => setState(() => _searchQuery = val),
-                      decoration: InputDecoration(
-                        hintText: 'Search dosa, idli, filter coffee...',
-                        prefixIcon: const Icon(Icons.search_rounded, size: 20),
-                        suffixIcon: _searchQuery.isNotEmpty
-                            ? IconButton(
-                                icon: const Icon(Icons.close_rounded, size: 18),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  setState(() => _searchQuery = '');
-                                },
-                              )
-                            : null,
-                        contentPadding: const EdgeInsets.symmetric(vertical: 0),
+              child: SizedBox(
+                height: 46,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _searchController,
+                        onChanged: (val) => setState(() => _searchQuery = val),
+                        decoration: InputDecoration(
+                          hintText: 'Search dosa, idli, filter coffee...',
+                          prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                          suffixIcon: _searchQuery.isNotEmpty
+                              ? IconButton(
+                                  icon: const Icon(Icons.close_rounded, size: 18),
+                                  onPressed: () {
+                                    _searchController.clear();
+                                    setState(() => _searchQuery = '');
+                                  },
+                                )
+                              : null,
+                          contentPadding:
+                              const EdgeInsets.symmetric(vertical: 0),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  FilterChip(
-                    label: const Text('Bestsellers'),
-                    selected: _bestsellersOnly,
-                    selectedColor: AppColors.goldLight,
-                    onSelected: (val) => setState(() => _bestsellersOnly = val),
-                  ),
-                ],
+                    const SizedBox(width: AppSpacing.xs),
+                    FilterChip(
+                      label: const Text('Bestsellers'),
+                      selected: _bestsellersOnly,
+                      selectedColor: AppColors.goldLight,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 10,
+                      ),
+                      onSelected: (val) =>
+                          setState(() => _bestsellersOnly = val),
+                    ),
+                  ],
+                ),
               ),
             ),
 

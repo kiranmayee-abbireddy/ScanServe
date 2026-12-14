@@ -30,6 +30,7 @@ class _OwnerSignupScreenState extends ConsumerState<OwnerSignupScreen> {
   final _tablesCtrl = TextEditingController(text: '6');
   final _pinCtrl = TextEditingController();
   bool _idManuallyEdited = false;
+  bool _obscurePin = true;
   bool _isLoading = false;
   String? _errorMessage;
 
@@ -235,11 +236,20 @@ class _OwnerSignupScreenState extends ConsumerState<OwnerSignupScreen> {
                 TextFormField(
                   controller: _pinCtrl,
                   keyboardType: TextInputType.number,
-                  obscureText: true,
+                  obscureText: _obscurePin,
                   maxLength: 4,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: 'Owner 4-Digit PIN',
                     counterText: '',
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _obscurePin
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                      ),
+                      onPressed: () =>
+                          setState(() => _obscurePin = !_obscurePin),
+                    ),
                   ),
                   validator: Validators.pinValidator,
                 ),
