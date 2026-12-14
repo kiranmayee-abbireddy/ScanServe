@@ -951,8 +951,8 @@ a {
 
 .try-kinetic-word {
   font-family: var(--font-display);
-  font-size: clamp(4.2rem, 15vw, 11.5rem);
-  line-height: 0.95;
+  font-size: clamp(5rem, 19vw, 15rem);
+  line-height: 0.9;
   font-weight: 700;
   margin: 28px 0 20px;
   letter-spacing: -0.03em;
