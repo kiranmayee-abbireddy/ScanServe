@@ -101,7 +101,7 @@ class _UpiPaymentSheetState extends State<UpiPaymentSheet> {
                   color: AppColors.burgundyDark,
                 ),
                 dataModuleStyle: const QrDataModuleStyle(
-                  dataModuleShape: QrDataModuleStyle.square,
+                  dataModuleShape: QrDataModuleShape.square,
                   color: AppColors.textPrimary,
                 ),
               ),

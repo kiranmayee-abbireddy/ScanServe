@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/scanserve_badge.dart';
 import '../../core/widgets/staggered_fade_slide.dart';
 
 class RoleSelectionScreen extends ConsumerWidget {
