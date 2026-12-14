@@ -27,33 +27,9 @@ class RoleSelectionScreen extends ConsumerWidget {
                   minHeight: constraints.maxHeight - AppSpacing.xl * 2,
                 ),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Header Brand
-                    StaggeredFadeSlide(
-                      index: 0,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Dine. Scan. Savor.',
-                            style: Theme.of(context).textTheme.displayLarge,
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            'Choose how you\'d like to continue.',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
-                                ?.copyWith(color: AppColors.textSecondary),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: AppSpacing.xxl),
-
                     // Role Cards
                     Column(
                       children: [
