@@ -27,9 +27,10 @@ class RoleSelectionScreen extends ConsumerWidget {
                   minHeight: constraints.maxHeight - AppSpacing.xl * 2,
                 ),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const SizedBox.shrink(),
                     // Role Cards
                     Column(
                       children: [
