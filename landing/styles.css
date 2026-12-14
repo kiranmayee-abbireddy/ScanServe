@@ -33,17 +33,21 @@ a {
   padding-inline: 24px;
 }
 
-/* Compact Center-Aligned Floating Pill Header */
+/* Compact Center-Aligned Floating Pill Header (own layer, never shifts page) */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 14px;
+  left: 0;
+  right: 0;
   z-index: 60;
   display: flex;
   justify-content: center;
   padding-inline: 16px;
+  pointer-events: none;
 }
 
 .nav-pill {
+  pointer-events: auto;
   display: flex;
   flex-direction: column;
   width: 220px;
@@ -140,7 +144,7 @@ a {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background-color: rgba(43, 26, 18, 0.22);
+  background-color: rgba(25, 10, 14, 0.45);
   backdrop-filter: blur(10px);
   opacity: 0;
   pointer-events: none;
@@ -243,7 +247,7 @@ a {
 
 /* Hero */
 .hero {
-  padding-block: 56px 64px;
+  padding-block: 112px 64px;
 }
 
 .hero-grid {
