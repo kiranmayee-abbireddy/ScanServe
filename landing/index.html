@@ -134,7 +134,7 @@
       </section>
     </div>
 
-    <section id="customers" class="section">
+    <section id="roles-showcase" class="roles-slider-section">
       <div class="ribbon-marquee" aria-hidden="true">
         <div class="ribbon-track">
           <span>Multi-Cafe QR</span><span>✦</span>
@@ -142,16 +142,24 @@
           <span>UPI Deep-Link</span><span>✦</span>
           <span>Device-Isolated Tracking</span><span>✦</span>
           <span>Paperless PDF Bills</span><span>✦</span>
+          <span>Live Kitchen Queue</span><span>✦</span>
+          <span>Sales &amp; Charts</span><span>✦</span>
           <span>Multi-Cafe QR</span><span>✦</span>
           <span>Live Search &amp; Filters</span><span>✦</span>
           <span>UPI Deep-Link</span><span>✦</span>
-          <span>Device-Isolated Tracking</span><span>✦</span>
-          <span>Paperless PDF Bills</span><span>✦</span>
         </div>
       </div>
-      <div class="container">
-        <h2 class="section-title">For Customers</h2>
-        <div class="features-grid">
+
+      <div id="roles-track" class="roles-track">
+        <div id="customers" class="role-slide">
+          <div class="container">
+            <div class="slide-header">
+              <h2 class="section-title">For Customers</h2>
+              <button id="to-owners-btn" class="slide-arrow-btn" type="button">
+                For Owners &amp; Kitchens →
+              </button>
+            </div>
+            <div class="features-grid">
           <div class="feature-item">
             <h3>Multi-Cafe QR Routing</h3>
             <p>Each QR encodes both Cafe ID and Table Number, automatically switching menus and clearing old carts.</p>
@@ -177,21 +185,17 @@
             <p>Download or print itemized GST tax invoices directly from the live order tracking screen.</p>
           </div>
         </div>
-      </div>
-      <div class="hero-pour" aria-hidden="true">
-        <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
-          <path d="M0,40 C260,110 520,5 780,68 C1040,130 1240,15 1440,55 L1440,260 L0,260 Z" fill="var(--bg)" fill-opacity="0.2" />
-          <path d="M0,105 C240,35 500,165 760,100 C1020,35 1260,145 1440,95 L1440,260 L0,260 Z" fill="var(--bg)" fill-opacity="0.45" />
-          <path d="M0,175 C280,235 540,115 820,185 C1100,250 1280,135 1440,175 L1440,260 L0,260 Z" fill="var(--bg)" fill-opacity="0.72" />
-        </svg>
-      </div>
-      </section>
-    </div>
+        </div>
 
-    <section id="owners" class="section">
-      <div class="container">
-        <h2 class="section-title">For Owners &amp; Kitchens</h2>
-        <div class="features-grid">
+        <div id="owners" class="role-slide">
+          <div class="container">
+            <div class="slide-header">
+              <button id="to-customers-btn" class="slide-arrow-btn" type="button">
+                ← For Customers
+              </button>
+              <h2 class="section-title">For Owners &amp; Kitchens</h2>
+            </div>
+            <div class="features-grid">
           <div class="feature-item">
             <h3>Instant Cafe Setup</h3>
             <p>Register a new cafe with a unique Cafe ID, UPI ID, GST rate, initial tables, and 4-digit PIN.</p>
@@ -237,15 +241,7 @@
           </div>
         </div>
       </div>
-      <div class="hero-pour" aria-hidden="true">
-        <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
-          <path d="M0,40 C260,110 520,5 780,68 C1040,130 1240,15 1440,55 L1440,260 L0,260 Z" fill="var(--bg)" fill-opacity="0.2" />
-          <path d="M0,105 C240,35 500,165 760,100 C1020,35 1260,145 1440,95 L1440,260 L0,260 Z" fill="var(--bg)" fill-opacity="0.45" />
-          <path d="M0,175 C280,235 540,115 820,185 C1100,250 1280,135 1440,175 L1440,260 L0,260 Z" fill="var(--bg)" fill-opacity="0.72" />
-        </svg>
-      </div>
-      </section>
-    </div>
+    </section>
 
     <section id="try" class="section">
       <div class="container">
