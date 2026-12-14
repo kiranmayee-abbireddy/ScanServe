@@ -636,8 +636,9 @@ a {
   box-shadow: 0 -20px 48px rgba(43, 26, 18, 0.12);
 }
 
-#customers {
+#features + .section {
   padding-top: 0;
+  border-top: none;
 }
 
 .ribbon-marquee {
