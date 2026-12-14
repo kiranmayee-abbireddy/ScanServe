@@ -115,4 +115,4 @@ flutter_launcher_icons:
   ios: false
   image_path: "assets/icon/scanserve_icon.png"
   adaptive_icon_background: "#6B1220"
-  adaptive_icon_foreground: "assets/icon/scanserve_icon.png"
+  adaptive_icon_foreground: "assets/icon/scanserve_icon_fg.png"
