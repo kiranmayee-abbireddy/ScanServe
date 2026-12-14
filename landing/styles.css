@@ -270,6 +270,9 @@ a {
   position: relative;
   z-index: 5;
   background-color: var(--bg);
+  align-items: flex-start;
+  padding-top: 64px;
+  min-height: 75svh;
 }
 
 .section-wave {
