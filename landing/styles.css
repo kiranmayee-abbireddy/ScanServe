@@ -819,7 +819,33 @@ a {
   padding-block: 48px 64px;
 }
 
+.gallery-back-ribbon {
+  position: absolute;
+  top: 108px;
+  left: -10%;
+  width: 120%;
+  overflow: hidden;
+  background-color: var(--burgundy);
+  padding-block: 14px;
+  transform: rotate(2.5deg);
+  z-index: 0;
+  opacity: 0.92;
+}
+
+.gallery-back-track {
+  display: flex;
+  width: max-content;
+  gap: 28px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  animation: ribbonScrollReverse 20s linear infinite;
+}
+
 .gallery-ribbon {
+  position: relative;
+  z-index: 2;
   width: 120%;
   margin-left: -10%;
   overflow: hidden;
