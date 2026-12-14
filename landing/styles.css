@@ -799,7 +799,15 @@ a {
   }
 }
 
-#owners,
+#owners {
+  background: transparent;
+  color: var(--bg);
+}
+
+#owners .section-title {
+  color: var(--bg);
+}
+
 #reliability,
 .site-footer {
   position: relative;
