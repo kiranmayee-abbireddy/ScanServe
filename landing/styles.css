@@ -667,9 +667,19 @@ a {
 
 #customers {
   padding-top: 0;
+  background: radial-gradient(circle at 50% 20%, #7D1828 0%, var(--burgundy) 55%, var(--burgundy-dark) 100%);
+  color: var(--bg);
 }
 
-#customers,
+#customers .section-title {
+  color: var(--bg);
+}
+
+#customers .feature-item {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
 #owners,
 #reliability,
 .site-footer {
