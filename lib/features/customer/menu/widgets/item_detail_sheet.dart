@@ -170,7 +170,7 @@ class _ItemDetailSheetState extends ConsumerState<ItemDetailSheet> {
                       Expanded(
                         child: ScanServeButton(
                           label:
-                              'Add • ${CurrencyFormatter.format(_totalPrice)}',
+                              'Add ${CurrencyFormatter.format(_totalPrice)}',
                           onPressed: () async {
                             await ref.read(cartProvider.notifier).addItem(
                                   menuItem: widget.item,

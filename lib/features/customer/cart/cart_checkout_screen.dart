@@ -301,8 +301,8 @@ class _CartCheckoutScreenState extends ConsumerState<CartCheckoutScreen> {
                 padding: const EdgeInsets.all(AppSpacing.md),
                 child: ScanServeButton(
                   label: _paymentMethod == PaymentMethod.upi
-                      ? 'Proceed to UPI • ${CurrencyFormatter.format(total)}'
-                      : 'Place Order • ${CurrencyFormatter.format(total)}',
+                      ? 'Proceed to UPI ${CurrencyFormatter.format(total)}'
+                      : 'Place Order ${CurrencyFormatter.format(total)}',
                   isLoading: _isPlacingOrder,
                   onPressed: () {
                     if (_paymentMethod == PaymentMethod.upi) {
