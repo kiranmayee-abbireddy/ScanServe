@@ -1,0 +1,23 @@
+/* Hallmark v2.0.0 | ScanServe Landing | Custom Brand Tokens (Burgundy, Ivory, Gold) */
+:root {
+  --bg: #FFF8EC;
+  --surface: #FFFEF9;
+  --surface-warm: #F7EBD3;
+  --burgundy: #6B1220;
+  --burgundy-dark: #4A0C16;
+  --burgundy-tint: #F3E2E4;
+  --gold: #C49A3C;
+  --gold-light: #EBD9B0;
+  --text-primary: #2B1A12;
+  --text-secondary: #7A6A5E;
+  --border: #E4DBD0;
+  --veg: #1F7A3D;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}

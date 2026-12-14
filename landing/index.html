@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScanServe — Table-Side Dining & Kitchen App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-mark">
+        <img src="../assets/icon/scanserve_icon_fg.png" alt="ScanServe" />
+        <span>ScanServe</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="https://github.com/kiranmayee-abbireddy/ScanServe/releases" target="_blank" rel="noopener">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Table-side ordering and live kitchen sync for modern cafes.</h1>
+          <p class="hero-subtitle">
+            Guests scan a table QR to browse your menu, pay via UPI or cash, and track orders live—while owners manage the kitchen in real time.
+          </p>
+          <div class="hero-actions">
+            <a id="download-apk-btn" class="btn-primary" href="https://github.com/kiranmayee-abbireddy/ScanServe/releases/latest">
+              Download Scan Serve APK
+            </a>
+            <a class="btn-outline" href="https://github.com/kiranmayee-abbireddy/ScanServe" target="_blank" rel="noopener">
+              View Source
+            </a>
+          </div>
+          <p id="release-meta" class="release-meta">Fetching latest release from GitHub...</p>
+        </div>
+
+        <div class="showcase-wrap">
+          <div class="screen-tabs" role="tablist" aria-label="App Screens">
+            <button class="screen-tab" role="tab" aria-selected="true" data-target="panel-menu">Customer Menu</button>
+            <button class="screen-tab" role="tab" aria-selected="false" data-target="panel-track">Live Tracking</button>
+            <button class="screen-tab" role="tab" aria-selected="false" data-target="panel-owner">Owner Kitchen</button>
+          </div>
+
+          <div class="phone-frame">
+            <div id="panel-menu" class="phone-panel active">
+              <span class="fl-table-pill">Table 5</span>
+              <h2 class="fl-cafe-name">Maison Roast</h2>
+              <div class="fl-card">
+                <div class="fl-card-row">
+                  <div>
+                    <p class="fl-dish-name">Ghee Roast Masala Dosa</p>
+                    <span class="fl-dish-price">₹110</span>
+                  </div>
+                  <button class="fl-add-btn" type="button">Customize</button>
+                </div>
+              </div>
+              <div class="fl-card">
+                <div class="fl-card-row">
+                  <div>
+                    <p class="fl-dish-name">Madras Filter Coffee</p>
+                    <span class="fl-dish-price">₹45</span>
+                  </div>
+                  <button class="fl-add-btn" type="button">Add</button>
+                </div>
+              </div>
+              <div class="fl-cart-bar">
+                <span>2 Items • ₹155</span>
+                <span>View Cart</span>
+              </div>
+            </div>
+
+            <div id="panel-track" class="phone-panel">
+              <span class="fl-table-pill">Order #SS-A4F2</span>
+              <h2 class="fl-cafe-name">Kitchen Progress</h2>
+              <div class="fl-card">
+                <div class="fl-step"><span class="fl-dot"></span><span>Order Placed</span></div>
+                <div class="fl-step"><span class="fl-dot"></span><span>Accepted by Kitchen</span></div>
+                <div class="fl-step"><span class="fl-dot"></span><span>Preparing Fresh</span></div>
+                <div class="fl-step"><span class="fl-dot"></span><span>Ready to Serve</span></div>
+              </div>
+              <div class="fl-cart-bar">
+                <span>UPI Paid • ₹162.75</span>
+                <span>Bill PDF</span>
+              </div>
+            </div>
+
+            <div id="panel-owner" class="phone-panel">
+              <span class="fl-table-pill">Live Orders</span>
+              <h2 class="fl-cafe-name">Kitchen Queue</h2>
+              <div class="fl-card">
+                <div class="fl-card-row">
+                  <div>
+                    <p class="fl-dish-name">#SS-A4F2 • Table 5</p>
+                    <span class="fl-dish-price">1x Masala Dosa, 1x Coffee</span>
+                  </div>
+                </div>
+              </div>
+              <div class="fl-cart-bar">
+                <span>Start Preparing</span>
+                <span>₹162.75</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Built for both sides of the counter</h2>
+        <div class="features-grid">
+          <div class="feature-item">
+            <h3>Multi-Cafe QR Routing</h3>
+            <p>Each cafe gets unique table QR stickers that route guests directly to their menu and table.</p>
+          </div>
+          <div class="feature-item">
+            <h3>UPI &amp; Paperless Bills</h3>
+            <p>Launch UPI apps directly, accept cash at the counter, and export branded PDF tax invoices.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Live Kitchen Alerts</h3>
+            <p>Real-time order stream with custom chime notifications, prep SLA alerts, and sales charts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ScanServe</span>
+      <span>Powered by ScanServe</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
