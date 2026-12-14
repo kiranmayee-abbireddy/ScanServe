@@ -634,6 +634,35 @@ a {
   z-index: 10;
   background-color: var(--surface-warm);
   box-shadow: 0 -20px 48px rgba(43, 26, 18, 0.12);
+  padding-top: 0;
+}
+
+.ribbon-marquee {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--burgundy);
+  color: var(--bg);
+  border-top: 1px solid rgba(196, 154, 60, 0.4);
+  border-bottom: 1px solid rgba(196, 154, 60, 0.4);
+  padding-block: 14px;
+  margin-bottom: 48px;
+}
+
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  gap: 28px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+  animation: ribbonScroll 22s linear infinite;
+}
+
+@keyframes ribbonScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 #customers,
