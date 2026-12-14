@@ -36,14 +36,14 @@ tabs.forEach((tab) => {
   });
 });
 
-// Scroll-linked translucent ivory liquid fill behind Hero text
+// Scroll-linked translucent ivory liquid fill while Hero stays pinned
 const heroPour = document.querySelector('.hero-pour');
 window.addEventListener(
   'scroll',
   () => {
     if (!heroPour || prefersReduced) return;
-    const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.75)));
-    heroPour.style.setProperty('--fill', (0.14 + progress * 0.86).toFixed(3));
+    const progress = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+    heroPour.style.setProperty('--fill', (0.10 + progress * 0.90).toFixed(3));
   },
   { passive: true }
 );

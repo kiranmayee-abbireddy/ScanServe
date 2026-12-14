@@ -245,11 +245,17 @@ a {
   background-color: var(--burgundy-tint);
 }
 
-/* Centered Full-Viewport Burgundy Hero + Cursor Food Trail */
-.hero {
+/* Sticky Hero Pin + Centered Full-Viewport Burgundy Hero */
+.hero-pin-wrap {
   position: relative;
+  height: 200svh;
+}
+
+.hero {
+  position: sticky;
+  top: 0;
   overflow: hidden;
-  min-height: 100svh;
+  height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
