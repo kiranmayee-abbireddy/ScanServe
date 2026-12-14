@@ -78,6 +78,7 @@ class OrderModel {
   final String id;
   final String orderNumber;
   final int tableNumber;
+  final String deviceId;
   final String customerName;
   final List<OrderItemSnapshot> items;
   final double subtotal;
@@ -86,6 +87,7 @@ class OrderModel {
   final OrderStatus status;
   final PaymentMethod paymentMethod;
   final PaymentStatus paymentStatus;
+  final String? transactionId;
   final String? cancellationReason;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -94,6 +96,7 @@ class OrderModel {
     required this.id,
     required this.orderNumber,
     required this.tableNumber,
+    this.deviceId = '',
     this.customerName = 'Guest',
     required this.items,
     required this.subtotal,
@@ -102,6 +105,7 @@ class OrderModel {
     required this.status,
     required this.paymentMethod,
     this.paymentStatus = PaymentStatus.unpaid,
+    this.transactionId,
     this.cancellationReason,
     required this.createdAt,
     required this.updatedAt,
@@ -119,6 +123,7 @@ class OrderModel {
       id: id,
       orderNumber: orderNumber,
       tableNumber: tableNumber,
+      deviceId: deviceId,
       customerName: customerName,
       items: items,
       subtotal: subtotal,
@@ -127,6 +132,7 @@ class OrderModel {
       status: status ?? this.status,
       paymentMethod: paymentMethod,
       paymentStatus: paymentStatus ?? this.paymentStatus,
+      transactionId: transactionId,
       cancellationReason: cancellationReason ?? this.cancellationReason,
       createdAt: createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -137,6 +143,7 @@ class OrderModel {
     return {
       'orderNumber': orderNumber,
       'tableNumber': tableNumber,
+      'deviceId': deviceId,
       'customerName': customerName,
       'items': items.map((i) => i.toMap()).toList(),
       'subtotal': subtotal,
@@ -145,6 +152,7 @@ class OrderModel {
       'status': status.name,
       'paymentMethod': paymentMethod.name,
       'paymentStatus': paymentStatus.name,
+      'transactionId': transactionId,
       'cancellationReason': cancellationReason,
       'createdAt': Timestamp.fromDate(createdAt),
       'updatedAt': Timestamp.fromDate(updatedAt),
@@ -161,6 +169,7 @@ class OrderModel {
       id: doc.id,
       orderNumber: data['orderNumber'] as String? ?? '#000',
       tableNumber: (data['tableNumber'] as num?)?.toInt() ?? 1,
+      deviceId: data['deviceId'] as String? ?? '',
       customerName: data['customerName'] as String? ?? 'Guest',
       items: rawItems
           .whereType<Map<String, dynamic>>()
@@ -181,6 +190,7 @@ class OrderModel {
         (e) => e.name == data['paymentStatus'],
         orElse: () => PaymentStatus.unpaid,
       ),
+      transactionId: data['transactionId'] as String?,
       cancellationReason: data['cancellationReason'] as String?,
       createdAt: createdTs?.toDate() ?? DateTime.now(),
       updatedAt: updatedTs?.toDate() ?? DateTime.now(),

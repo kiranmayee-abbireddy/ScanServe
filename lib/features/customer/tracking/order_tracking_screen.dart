@@ -10,7 +10,9 @@ import '../../../core/widgets/scanserve_empty_state.dart';
 import '../../../core/widgets/scanserve_error_state.dart';
 import '../../../core/widgets/scanserve_shimmer.dart';
 import '../../../models/order_model.dart';
+import '../../../providers/cafe_providers.dart';
 import '../../../providers/order_providers.dart';
+import '../../../services/bill_pdf_service.dart';
 
 class OrderTrackingScreen extends ConsumerWidget {
   const OrderTrackingScreen({super.key});
@@ -258,6 +260,26 @@ class OrderTrackingScreen extends ConsumerWidget {
                               ?.copyWith(color: AppColors.burgundy),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Consumer(
+                      builder: (ctx, ref, _) {
+                        final cafeName =
+                            ref.watch(cafeConfigProvider).value?.name ??
+                                'ScanServe Cafe';
+                        return SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            onPressed: () => BillPdfService.printOrDownloadBill(
+                              cafeName: cafeName,
+                              order: order,
+                            ),
+                            icon: const Icon(Icons.picture_as_pdf_rounded,
+                                size: 18),
+                            label: const Text('Download / Print Bill (PDF)'),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),

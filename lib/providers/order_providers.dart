@@ -32,5 +32,8 @@ final activeOrderProvider = StreamProvider<OrderModel?>((ref) {
 
 final tableOrdersProvider = StreamProvider<List<OrderModel>>((ref) {
   final tableNumber = ref.watch(activeTableProvider) ?? 5;
-  return ref.watch(firebaseServiceProvider).watchTableOrders(tableNumber);
+  final deviceId = ref.read(localStorageServiceProvider).getOrCreateDeviceId();
+  return ref
+      .watch(firebaseServiceProvider)
+      .watchTableOrders(tableNumber, deviceId);
 });

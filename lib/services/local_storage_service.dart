@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 import '../models/cart_item_model.dart';
 
 class LocalStorageService {
@@ -8,6 +9,7 @@ class LocalStorageService {
   static const String _tableKey = 'scanserve_active_table';
   static const String _activeOrderIdKey = 'scanserve_active_order_id';
   static const String _ownerLoggedInKey = 'scanserve_owner_logged_in';
+  static const String _deviceIdKey = 'scanserve_device_id';
 
   final SharedPreferences _prefs;
 
@@ -70,5 +72,13 @@ class LocalStorageService {
 
   bool loadOwnerLoggedIn() {
     return _prefs.getBool(_ownerLoggedInKey) ?? false;
+  }
+
+  String getOrCreateDeviceId() {
+    final existing = _prefs.getString(_deviceIdKey);
+    if (existing != null && existing.isNotEmpty) return existing;
+    final created = const Uuid().v4();
+    _prefs.setString(_deviceIdKey, created);
+    return created;
   }
 }

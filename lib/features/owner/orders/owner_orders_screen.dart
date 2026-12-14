@@ -10,8 +10,10 @@ import '../../../core/widgets/scanserve_empty_state.dart';
 import '../../../core/widgets/scanserve_error_state.dart';
 import '../../../core/widgets/scanserve_shimmer.dart';
 import '../../../models/order_model.dart';
+import '../../../providers/cafe_providers.dart';
 import '../../../providers/firebase_providers.dart';
 import '../../../providers/order_providers.dart';
+import '../../../services/bill_pdf_service.dart';
 
 class OwnerOrdersScreen extends ConsumerStatefulWidget {
   const OwnerOrdersScreen({super.key});
@@ -225,19 +227,63 @@ class _OwnerOrderCard extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Total (incl. GST)',
-                style: Theme.of(context).textTheme.titleSmall,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Total (incl. GST) • ${order.paymentStatus.name.toUpperCase()}',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  if (order.transactionId != null &&
+                      order.transactionId!.isNotEmpty)
+                    Text(
+                      'Txn: ${order.transactionId}',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                ],
               ),
-              Text(
-                CurrencyFormatter.format(order.totalAmount),
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(color: AppColors.burgundy),
+              Row(
+                children: [
+                  IconButton(
+                    tooltip: 'Download Bill PDF',
+                    icon: const Icon(Icons.picture_as_pdf_outlined,
+                        color: AppColors.burgundy, size: 20),
+                    onPressed: () {
+                      final cafeName =
+                          ref.read(cafeConfigProvider).value?.name ??
+                              'ScanServe Cafe';
+                      BillPdfService.printOrDownloadBill(
+                        cafeName: cafeName,
+                        order: order,
+                      );
+                    },
+                  ),
+                  Text(
+                    CurrencyFormatter.format(order.totalAmount),
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(color: AppColors.burgundy),
+                  ),
+                ],
               ),
             ],
           ),
+
+          if (order.paymentMethod == PaymentMethod.cash &&
+              order.paymentStatus == PaymentStatus.unpaid &&
+              order.status != OrderStatus.cancelled) ...[
+            const SizedBox(height: AppSpacing.sm),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () =>
+                    ref.read(firebaseServiceProvider).markCashPaid(order.id),
+                icon: const Icon(Icons.payments_outlined, size: 18),
+                label: const Text('Accept Cash Payment'),
+              ),
+            ),
+          ],
 
           if (order.status != OrderStatus.completed &&
               order.status != OrderStatus.cancelled) ...[

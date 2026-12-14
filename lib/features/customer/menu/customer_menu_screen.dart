@@ -61,6 +61,7 @@ class _CustomerMenuScreenState extends ConsumerState<CustomerMenuScreen> {
                 AppSpacing.xs,
               ),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Expanded(
                     child: Column(

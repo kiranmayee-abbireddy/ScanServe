@@ -125,12 +125,15 @@ class FirebaseService {
     });
   }
 
-  Stream<List<OrderModel>> watchTableOrders(int tableNumber) {
+  Stream<List<OrderModel>> watchTableOrders(int tableNumber, String deviceId) {
     return _ordersCol
         .where('tableNumber', isEqualTo: tableNumber)
         .snapshots()
         .map((snap) {
-      final list = snap.docs.map(OrderModel.fromDoc).toList();
+      final list = snap.docs
+          .map(OrderModel.fromDoc)
+          .where((o) => deviceId.isEmpty || o.deviceId == deviceId)
+          .toList();
       list.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       return list;
     });
@@ -140,9 +143,11 @@ class FirebaseService {
   /// menu items and GST configuration so totals are trusted and accurate.
   Future<OrderModel> createOrder({
     required int tableNumber,
+    required String deviceId,
     required String customerName,
     required List<CartItemModel> cartItems,
     required PaymentMethod paymentMethod,
+    String? transactionId,
   }) async {
     if (cartItems.isEmpty) {
       throw Exception('Cannot place an empty order.');
@@ -203,6 +208,7 @@ class FirebaseService {
       id: orderDocRef.id,
       orderNumber: orderNumber,
       tableNumber: tableNumber,
+      deviceId: deviceId,
       customerName: customerName.trim().isEmpty ? 'Guest' : customerName.trim(),
       items: snapshots,
       subtotal: subtotal,
@@ -213,6 +219,9 @@ class FirebaseService {
       paymentStatus: paymentMethod == PaymentMethod.upi
           ? PaymentStatus.paid
           : PaymentStatus.unpaid,
+      transactionId: transactionId?.trim().isEmpty == true
+          ? null
+          : transactionId?.trim(),
       createdAt: now,
       updatedAt: now,
     );
@@ -237,5 +246,12 @@ class FirebaseService {
       updates['cancellationReason'] = cancellationReason.trim();
     }
     await _ordersCol.doc(orderId).update(updates);
+  }
+
+  Future<void> markCashPaid(String orderId) async {
+    await _ordersCol.doc(orderId).update({
+      'paymentStatus': PaymentStatus.paid.name,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
   }
 }

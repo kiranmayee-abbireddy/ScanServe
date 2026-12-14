@@ -32,18 +32,22 @@ class _CartCheckoutScreenState extends ConsumerState<CartCheckoutScreen> {
     super.dispose();
   }
 
-  Future<void> _submitOrder() async {
+  Future<void> _submitOrder([String? transactionId]) async {
     final cart = ref.read(cartProvider);
     if (cart.isEmpty) return;
 
     setState(() => _isPlacingOrder = true);
     try {
       final tableNumber = ref.read(activeTableProvider) ?? 5;
+      final deviceId =
+          ref.read(localStorageServiceProvider).getOrCreateDeviceId();
       final order = await ref.read(firebaseServiceProvider).createOrder(
             tableNumber: tableNumber,
+            deviceId: deviceId,
             customerName: _nameController.text,
             cartItems: cart,
             paymentMethod: _paymentMethod,
+            transactionId: transactionId,
           );
       await ref.read(activeOrderIdProvider.notifier).setOrderId(order.id);
       await ref.read(cartProvider.notifier).clearCart();
@@ -314,7 +318,7 @@ class _CartCheckoutScreenState extends ConsumerState<CartCheckoutScreen> {
                           cafeName:
                               cafeConfig?.name ?? 'Sri Sai Tiffin Center',
                           amount: total,
-                          onConfirmPaid: _submitOrder,
+                          onConfirmPaid: (txnId) => _submitOrder(txnId),
                         ),
                       );
                     } else {
