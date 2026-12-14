@@ -937,6 +937,38 @@ a {
   100% { transform: translateX(0); }
 }
 
+/* Big Kinetic Typography #try Section */
+.try-section {
+  padding-block: 88px;
+  text-align: center;
+}
+
+.try-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.try-kinetic-word {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 15vw, 11.5rem);
+  line-height: 0.95;
+  font-weight: 700;
+  margin: 28px 0 20px;
+  letter-spacing: -0.03em;
+  background: linear-gradient(120deg, var(--burgundy-dark) 0%, var(--burgundy) 45%, var(--gold) 75%, var(--burgundy-dark) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: letter-spacing 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-position 0.8s ease;
+}
+
+.try-kinetic-word:hover {
+  letter-spacing: 0.02em;
+  background-position: right center;
+}
+
 #reliability,
 .site-footer {
   position: relative;
