@@ -2,10 +2,6 @@
   <img src="assets/readme/scanserve_banner.jpg" alt="ScanServe Banner" width="100%" />
 </p>
 
-<p align="center">
-  <img src="assets/icon/scanserve_icon_fg.png" alt="ScanServe Emblem" width="84" />
-</p>
-
 <h1 align="center">ScanServe</h1>
 <p align="center">
   <strong>Table-Side Dining, Live Kitchen Sync & Multi-Cafe Operations</strong><br/>
