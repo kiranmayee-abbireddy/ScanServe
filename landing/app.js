@@ -1,5 +1,8 @@
-// Top morphing navigation on scroll
+// Top morphing navigation on scroll + spring-bounce menu toggle
 const siteHeader = document.querySelector('.site-header');
+const navToggle = document.getElementById('nav-toggle');
+const morphNavLinks = document.querySelectorAll('#morph-nav a');
+
 window.addEventListener(
   'scroll',
   () => {
@@ -8,6 +11,21 @@ window.addEventListener(
   },
   { passive: true }
 );
+
+navToggle?.addEventListener('click', () => {
+  if (!siteHeader) return;
+  const isOpen = siteHeader.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+  navToggle.textContent = isOpen ? 'Close' : 'Menu';
+});
+
+morphNavLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    siteHeader?.classList.remove('open');
+    navToggle?.setAttribute('aria-expanded', 'false');
+    if (navToggle) navToggle.textContent = 'Menu';
+  });
+});
 
 // Tab switcher for Flutter screen previews
 const tabs = document.querySelectorAll('.screen-tab');

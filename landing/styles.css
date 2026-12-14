@@ -81,17 +81,57 @@ a {
   object-fit: contain;
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text-secondary);
+.nav-toggle {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--burgundy);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-toggle:hover {
+  background-color: var(--burgundy-tint);
+  transform: scale(1.04);
+}
+
+.morph-nav {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 20px;
+  padding: 14px 24px 6px;
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transform-origin: top center;
+}
+
+.site-header.open .morph-nav {
+  display: flex;
+  animation: navBounceIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.morph-nav a:hover {
   color: var(--burgundy);
+}
+
+@keyframes navBounceIn {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.75) translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1) translateY(0);
+  }
 }
 
 /* Buttons */
