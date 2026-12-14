@@ -12,27 +12,29 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="nav-pill">
-      <a href="#" class="brand-mark">
-        <img src="../assets/icon/scanserve_icon_fg.png" alt="ScanServe" />
-        <span>ScanServe</span>
-      </a>
-      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-modal">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="4" y1="17" x2="20" y2="17" />
-        </svg>
-      </button>
+    <div id="nav-pill" class="nav-pill">
+      <div class="nav-pill-top">
+        <a href="#" class="brand-mark">
+          <img src="../assets/icon/scanserve_icon_fg.png" alt="ScanServe" />
+          <span>ScanServe</span>
+        </a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+      <nav id="nav-links" class="nav-pill-links" aria-label="Primary" hidden>
+        <a href="#features">How It Works</a>
+        <a href="https://github.com/kiranmayee-abbireddy/ScanServe/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/kiranmayee-abbireddy/ScanServe" target="_blank" rel="noopener">GitHub Source</a>
+      </nav>
     </div>
   </header>
 
   <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
-  <nav id="nav-modal" class="nav-modal" aria-label="Primary" hidden>
-    <a href="#features">How It Works</a>
-    <a href="https://github.com/kiranmayee-abbireddy/ScanServe/releases" target="_blank" rel="noopener">Releases</a>
-    <a href="https://github.com/kiranmayee-abbireddy/ScanServe" target="_blank" rel="noopener">GitHub Source</a>
-  </nav>
 
   <main>
     <section class="hero">

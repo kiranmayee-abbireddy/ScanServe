@@ -44,15 +44,60 @@ a {
 }
 
 .nav-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
   padding: 8px 10px 8px 16px;
-  border-radius: var(--radius-pill);
+  border-radius: 28px;
   border: 1px solid var(--border);
-  background-color: rgba(255, 254, 249, 0.92);
+  background-color: rgba(255, 254, 249, 0.94);
   backdrop-filter: blur(12px);
   box-shadow: 0 10px 28px rgba(43, 26, 18, 0.08);
+  transition: width 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+    padding 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-radius 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.nav-pill.open {
+  width: min(320px, calc(100vw - 32px));
+  padding: 12px 14px 14px 18px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 48px rgba(43, 26, 18, 0.16);
+}
+
+.nav-pill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-pill-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.nav-pill-links[hidden] {
+  display: none;
+}
+
+.nav-pill-links a {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-pill-links a:hover {
+  background-color: var(--burgundy-tint);
+  color: var(--burgundy);
 }
 
 .brand-mark {

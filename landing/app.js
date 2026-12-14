@@ -1,22 +1,24 @@
-// Compact floating pill + blurred backdrop + spring-bounce modal
+// Expanding morphing pill + blurred backdrop
+const navPill = document.getElementById('nav-pill');
 const navToggle = document.getElementById('nav-toggle');
-const navModal = document.getElementById('nav-modal');
+const navLinks = document.getElementById('nav-links');
 const navBackdrop = document.getElementById('nav-backdrop');
 
 function setMenuOpen(open) {
-  if (!navModal || !navBackdrop || !navToggle) return;
-  navModal.hidden = !open;
+  if (!navPill || !navLinks || !navBackdrop || !navToggle) return;
+  navPill.classList.toggle('open', open);
+  navLinks.hidden = !open;
   navBackdrop.classList.toggle('open', open);
   navToggle.setAttribute('aria-expanded', String(open));
 }
 
 navToggle?.addEventListener('click', () => {
-  const isOpen = navModal?.hidden === false;
+  const isOpen = navPill?.classList.contains('open') ?? false;
   setMenuOpen(!isOpen);
 });
 
 navBackdrop?.addEventListener('click', () => setMenuOpen(false));
-navModal?.querySelectorAll('a').forEach((link) => {
+navLinks?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => setMenuOpen(false));
 });
 
