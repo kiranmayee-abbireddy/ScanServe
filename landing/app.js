@@ -36,6 +36,47 @@ tabs.forEach((tab) => {
   });
 });
 
+// Cursor food-photo trail in Hero
+const hero = document.getElementById('hero');
+const heroTrail = document.getElementById('hero-trail');
+const foodImages = [
+  'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=400&q=80',
+  'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=80',
+  'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80',
+  'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=400&q=80',
+  'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=400&q=80',
+  'https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=400&q=80',
+];
+
+let lastX = 0;
+let lastY = 0;
+let imgIdx = 0;
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+hero?.addEventListener('mousemove', (e) => {
+  if (prefersReduced || !heroTrail) return;
+  const rect = hero.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const dist = Math.hypot(x - lastX, y - lastY);
+  if (dist < 90) return;
+
+  lastX = x;
+  lastY = y;
+
+  const img = document.createElement('img');
+  img.src = foodImages[imgIdx % foodImages.length];
+  img.alt = '';
+  img.className = 'trail-photo';
+  img.style.left = `${x}px`;
+  img.style.top = `${y}px`;
+  img.style.setProperty('--rot', `${(imgIdx % 2 === 0 ? -1 : 1) * (4 + (imgIdx % 6))}deg`);
+  imgIdx++;
+
+  heroTrail.appendChild(img);
+  setTimeout(() => img.remove(), 1050);
+});
+
 // Fetch latest release APK from GitHub Releases
 async function loadLatestRelease() {
   const btn = document.getElementById('download-apk-btn');
