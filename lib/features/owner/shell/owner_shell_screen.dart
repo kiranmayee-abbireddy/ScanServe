@@ -1,8 +1,12 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../models/order_model.dart';
 import '../../../providers/auth_provider.dart';
+import '../../../providers/order_providers.dart';
 import '../analytics/owner_analytics_screen.dart';
 import '../menu/owner_menu_screen.dart';
 import '../orders/owner_orders_screen.dart';
@@ -18,6 +22,68 @@ class OwnerShellScreen extends ConsumerStatefulWidget {
 
 class _OwnerShellScreenState extends ConsumerState<OwnerShellScreen> {
   int _currentIndex = 0;
+  final Set<String> _knownOrderIds = {};
+  final Set<String> _alertedUnaccepted = {};
+  final Set<String> _alertedPrep = {};
+  bool _initialLoadDone = false;
+  Timer? _slaTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _slaTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      _checkOrderSlas();
+    });
+  }
+
+  @override
+  void dispose() {
+    _slaTimer?.cancel();
+    super.dispose();
+  }
+
+  void _checkOrderSlas() {
+    final orders = ref.read(ordersProvider).value ?? [];
+    final now = DateTime.now();
+    for (final order in orders) {
+      if (order.status == OrderStatus.pending &&
+          now.difference(order.createdAt).inMinutes >= 2 &&
+          !_alertedUnaccepted.contains(order.id)) {
+        _alertedUnaccepted.add(order.id);
+        _showAlert(
+          'Order ${order.orderNumber} (Table ${order.tableNumber}) has been waiting > 2 mins to be accepted!',
+          AppColors.warning,
+        );
+      } else if ((order.status == OrderStatus.accepted ||
+              order.status == OrderStatus.preparing) &&
+          now.difference(order.updatedAt).inMinutes >= 12 &&
+          !_alertedPrep.contains(order.id)) {
+        _alertedPrep.add(order.id);
+        _showAlert(
+          'Order ${order.orderNumber} (Table ${order.tableNumber}) prep time exceeded 12 mins!',
+          AppColors.error,
+        );
+      }
+    }
+  }
+
+  void _showAlert(String message, Color bgColor) {
+    if (!mounted) return;
+    HapticFeedback.heavyImpact();
+    SystemSound.play(SystemSoundType.alert);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: bgColor,
+        duration: const Duration(seconds: 4),
+        action: SnackBarAction(
+          label: 'VIEW',
+          textColor: AppColors.ivory,
+          onPressed: () => setState(() => _currentIndex = 0),
+        ),
+      ),
+    );
+  }
 
   static const _screens = [
     OwnerOrdersScreen(),
@@ -29,6 +95,27 @@ class _OwnerShellScreenState extends ConsumerState<OwnerShellScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<AsyncValue<List<OrderModel>>>(ordersProvider, (_, next) {
+      final orders = next.value;
+      if (orders == null) return;
+      if (!_initialLoadDone) {
+        _knownOrderIds.addAll(orders.map((o) => o.id));
+        _initialLoadDone = true;
+        return;
+      }
+      for (final order in orders) {
+        if (!_knownOrderIds.contains(order.id)) {
+          _knownOrderIds.add(order.id);
+          if (order.status == OrderStatus.pending) {
+            _showAlert(
+              'New Order ${order.orderNumber} • Table ${order.tableNumber}',
+              AppColors.burgundy,
+            );
+          }
+        }
+      }
+    });
+
     return Scaffold(
       backgroundColor: AppColors.ivory,
       appBar: AppBar(
