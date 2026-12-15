@@ -13,19 +13,27 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   try {
-    await Firebase.initializeApp();
+    await Firebase.initializeApp().timeout(const Duration(seconds: 4));
     if (FirebaseAuth.instance.currentUser == null) {
-      await FirebaseAuth.instance.signInAnonymously();
+      await FirebaseAuth.instance
+          .signInAnonymously()
+          .timeout(const Duration(seconds: 4));
     }
-    // Seed demo cafe data if Firestore is empty
-    await SeedService().seedDemoDataIfEmpty();
+    // Seed demo cafe data in background so first frame isn't blocked
+    SeedService().seedDemoDataIfEmpty().catchError((e) {
+      debugPrint('Seed warning: $e');
+    });
   } catch (e) {
     debugPrint('Firebase initialization warning: $e');
   }
 
   final prefs = await SharedPreferences.getInstance();
   final localStorage = LocalStorageService(prefs);
-  await NotificationService.init();
+  try {
+    await NotificationService.init().timeout(const Duration(seconds: 3));
+  } catch (e) {
+    debugPrint('Notification init warning: $e');
+  }
 
   runApp(
     ProviderScope(
