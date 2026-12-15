@@ -5,7 +5,8 @@
 <h1 align="center">ScanServe</h1>
 <p align="center">
   <strong>Table-Side Dining, Live Kitchen Sync & Multi-Cafe Operations</strong><br/>
-  Built with Flutter, Riverpod, GoRouter, and Cloud Firestore.
+  Built with Flutter, Riverpod, GoRouter, and Cloud Firestore.<br/>
+  <a href="https://getscanserve.netlify.app/"><strong>getscanserve.netlify.app</strong></a>
 </p>
 
 <p align="center">
